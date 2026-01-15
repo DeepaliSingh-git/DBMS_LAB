@@ -1,0 +1,219 @@
+SQL> show user;
+USER is "DEEPALI587"
+SQL> --question 1
+SQL> DECLARE
+  2      num1 NUMBER;
+  3      num2 NUMBER;
+  4      total NUMBER;
+  5  BEGIN
+  6      DBMS_OUTPUT.PUT_LINE('Enter first number:');
+  7      num1 := &num1;
+  8  
+  9      DBMS_OUTPUT.PUT_LINE('Enter second number:');
+ 10      num2 := &num2;
+ 11      total := num1 + num2;
+ 12  
+ 13      DBMS_OUTPUT.PUT_LINE('The sum of ' || num1 || ' and ' || num2 || ' is: ' || total);
+ 14  END;
+ 15  /
+Enter value for num1: 23
+old   7:     num1 := &num1;
+new   7:     num1 := 23;
+Enter value for num2: 43
+old  10:     num2 := &num2;
+new  10:     num2 := 43;
+
+PL/SQL procedure successfully completed.
+
+SQL> --
+SQL> --question2
+SQL> declare
+  2      num number;
+  3      sum_total number := 0;
+  4      i number;
+  5  begin
+  6      dbms_output.put_line('enter a number:');
+  7      num := &num;
+  8  
+  9      for i in 1..num loop
+ 10          sum_total := sum_total + i;
+ 11      end loop;
+ 12  
+ 13      dbms_output.put_line('the sum of numbers from 1 to ' || num || ' is: ' || sum_total);
+ 14  end;
+ 15  /
+Enter value for num: 12
+old   7:     num := &num;
+new   7:     num := 12;
+
+PL/SQL procedure successfully completed.
+
+SQL> --question3
+SQL> declare
+  2      num number;
+  3  begin
+  4      dbms_output.put_line('enter a number:');
+  5      num := &num;
+  6  
+  7      if mod(num, 2) = 0 then
+  8          dbms_output.put_line(num || ' is even');
+  9      else
+ 10          dbms_output.put_line(num || ' is odd');
+ 11      end if;
+ 12  end;
+ 13  /
+Enter value for num: 34
+old   5:     num := &num;
+new   5:     num := 34;
+
+PL/SQL procedure successfully completed.
+
+SQL> --question4
+SQL> declare
+  2      num number;
+  3      factorial number := 1;
+  4      i number;
+  5  begin
+  6      dbms_output.put_line('enter a number:');
+  7      num := &num;
+  8  
+  9      for i in 1..num loop
+ 10          factorial := factorial * i;
+ 11      end loop;
+ 12  
+ 13      dbms_output.put_line('the factorial of ' || num || ' is: ' || factorial);
+ 14  end;
+ 15  
+ 16  /
+Enter value for num: 234
+old   7:     num := &num;
+new   7:     num := 234;
+
+PL/SQL procedure successfully completed.
+
+SQL> --question5
+SQL> declare
+  2      num number;
+  3      a number := 0;
+  4      b number := 1;
+  5      temp number;
+  6      count number := 0;
+  7  begin
+  8      dbms_output.put_line('enter a number:');
+  9      num := &num;
+ 10  
+ 11      dbms_output.put_line('the first ' || num || ' fibonacci numbers are:');
+ 12      while count < num loop
+ 13          dbms_output.put_line(a);
+ 14          temp := a + b;
+ 15          a := b;
+ 16          b := temp;
+ 17          count := count + 1;
+ 18      end loop;
+ 19  end;
+ 20  /
+Enter value for num: 12
+old   9:     num := &num;
+new   9:     num := 12;
+    while count < num loop
+          *
+ERROR at line 12:
+ORA-06550: line 12, column 11: 
+PLS-00204: function or pseudo-column 'COUNT' may be used inside a SQL statement 
+only 
+ORA-06550: line 12, column 5: 
+PL/SQL: Statement ignored 
+
+
+SQL> -question 5
+SP2-0734: unknown command beginning "-question ..." - rest of line ignored.
+SQL> declare
+  2      num number;
+  3      a number := 0;
+  4      b number := 1;
+  5      temp number;
+  6      counter number := 0;
+  7  begin
+  8      dbms_output.put_line('enter a number:');
+  9      num := &num;
+ 10  
+ 11      dbms_output.put_line('the first ' || num || ' fibonacci numbers are:');
+ 12      while counter < num loop
+ 13          dbms_output.put_line(a);
+ 14          temp := a + b;
+ 15          a := b;
+ 16          b := temp;
+ 17          counter := counter + 1;
+ 18      end loop;
+ 19  end;
+ 20  /
+Enter value for num: 12
+old   9:     num := &num;
+new   9:     num := 12;
+
+PL/SQL procedure successfully completed.
+
+SQL> --question 6
+SQL> declare
+  2      num1 number;
+  3      num2 number;
+  4      num3 number;
+  5      largest number;
+  6  begin
+  7      dbms_output.put_line('enter first number:');
+  8      num1 := &num1;
+  9  
+ 10      dbms_output.put_line('enter second number:');
+ 11      num2 := &num2;
+ 12  
+ 13      dbms_output.put_line('enter third number:');
+ 14      num3 := &num3;
+ 15  
+ 16      if num1 >= num2 and num1 >= num3 then
+ 17          largest := num1;
+ 18      elsif num2 >= num1 and num2 >= num3 then
+ 19          largest := num2;
+ 20      else
+ 21          largest := num3;
+ 22      end if;
+ 23  
+ 24      dbms_output.put_line('the largest number is: ' || largest);
+ 25  end;
+ 26  /
+Enter value for num1: 12
+old   8:     num1 := &num1;
+new   8:     num1 := 12;
+Enter value for num2: 34
+old  11:     num2 := &num2;
+new  11:     num2 := 34;
+Enter value for num3: 34
+old  14:     num3 := &num3;
+new  14:     num3 := 34;
+
+PL/SQL procedure successfully completed.
+
+SQL> --question 7
+SQL> declare
+  2      num number;
+  3      reversed_num number := 0;
+  4      remainder number;
+  5  begin
+  6      dbms_output.put_line('enter a number:');
+  7      num := &num;
+  8  
+  9      while num > 0 loop
+ 10          remainder := mod(num, 10);
+ 11          reversed_num := reversed_num * 10 + remainder;
+ 12          num := trunc(num / 10);
+ 13      end loop;
+ 14  
+ 15      dbms_output.put_line('the reversed number is: ' || reversed_num);
+ 16  end;
+ 17  /
+Enter value for num: 345
+old   7:     num := &num;
+new   7:     num := 345;
+
+PL/SQL procedure successfully completed.
+
+SQL> spool off;

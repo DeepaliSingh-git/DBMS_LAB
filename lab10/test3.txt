@@ -1,0 +1,238 @@
+SQL> show user;
+USER is "DEEPALI587"
+SQL> create table EMP
+  2  (emp_id number(10)
+  3  dept varchar(30),
+  4  emp_name varchar(15)
+  5  salary number(10),
+  6  designation varchar(15),
+  7  joining_date date,
+  8  DOB date,
+  9  city varchar(30));
+dept varchar(30),
+*
+ERROR at line 3:
+ORA-00907: missing right parenthesis 
+
+
+SQL> create table EMP
+  2  (emp_id number(10),
+  3  dept varchar(30),
+  4  emp_name varchar(15),
+  5  salary number(10),
+  6  designation varchar(15),
+  7  joining_date date,
+  8  DOB date,
+  9  city varchar(15));
+
+Table created.
+
+SQL> desc emp;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ EMP_ID                                             NUMBER(10)
+ DEPT                                               VARCHAR2(30)
+ EMP_NAME                                           VARCHAR2(15)
+ SALARY                                             NUMBER(10)
+ DESIGNATION                                        VARCHAR2(15)
+ JOINING_DATE                                       DATE
+ DOB                                                DATE
+ CITY                                               VARCHAR2(15)
+
+SQL> insert into EMP
+  2  Values
+  3  (1001, 'cse', 'DEEP', 50000, 'professor' ,'18-APR-2012', '12-MAY-1998', 'Pune');
+
+1 row created.
+
+SQL> insert into EMP
+  2  Values
+  3  (1002, 'cse', 'RAM', 80000, 'Project Leader' ,'11-APR-2012', '10-MAY-1998', 'Pune');
+
+1 row created.
+
+SQL> insert into EMP
+  2  Values
+  3  (1003, 'cse', 'DEEPALI', 50000, 'professor' ,'18-APR-2012', '12-MAY-1998', 'Pune');
+
+1 row created.
+
+SQL> insert into EMP
+  2  Values
+  3  (1004, 'cse', 'RAMESH', 50000, 'Project Manager' ,'15-APR-2012', '11-MAY-1998', 'Pune');
+
+1 row created.
+
+SQL> insert into EMP
+  2  Values
+  3  (1005, 'cse', 'SHYAM', 75000, 'Project Leader' ,'11-APR-2012', '10-MAY-1998', 'Pune');
+
+1 row created.
+
+SQL> select * from emp;
+
+    EMP_ID DEPT                           EMP_NAME            SALARY            
+---------- ------------------------------ --------------- ----------            
+DESIGNATION     JOINING_D DOB       CITY                                        
+--------------- --------- --------- ---------------                             
+      1001 cse                            DEEP                 50000            
+professor       18-APR-12 12-MAY-98 Pune                                        
+                                                                                
+      1002 cse                            RAM                  80000            
+Project Leader  11-APR-12 10-MAY-98 Pune                                        
+                                                                                
+      1003 cse                            DEEPALI              50000            
+professor       18-APR-12 12-MAY-98 Pune                                        
+                                                                                
+
+    EMP_ID DEPT                           EMP_NAME            SALARY            
+---------- ------------------------------ --------------- ----------            
+DESIGNATION     JOINING_D DOB       CITY                                        
+--------------- --------- --------- ---------------                             
+      1004 cse                            RAMESH               50000            
+Project Manager 15-APR-12 11-MAY-98 Pune                                        
+                                                                                
+      1005 cse                            SHYAM                75000            
+Project Leader  11-APR-12 10-MAY-98 Pune                                        
+                                                                                
+
+SQL> set linesize 200;
+SQL> set pagesize 20;
+SQL> select * from emp;
+
+    EMP_ID DEPT                           EMP_NAME            SALARY DESIGNATION     JOINING_D DOB       CITY                                                                                           
+---------- ------------------------------ --------------- ---------- --------------- --------- --------- ---------------                                                                                
+      1001 cse                            DEEP                 50000 professor       18-APR-12 12-MAY-98 Pune                                                                                           
+      1002 cse                            RAM                  80000 Project Leader  11-APR-12 10-MAY-98 Pune                                                                                           
+      1003 cse                            DEEPALI              50000 professor       18-APR-12 12-MAY-98 Pune                                                                                           
+      1004 cse                            RAMESH               50000 Project Manager 15-APR-12 11-MAY-98 Pune                                                                                           
+      1005 cse                            SHYAM                75000 Project Leader  11-APR-12 10-MAY-98 Pune                                                                                           
+
+SQL> --
+SQL> --
+SQL> --question 1;
+SQL> select * from emp where name like '_a%';
+select * from emp where name like '_a%'
+                        *
+ERROR at line 1:
+ORA-00904: "NAME": invalid identifier 
+
+
+SQL> --question 1;
+SQL> select * from emp_name where name like '_a%';
+select * from emp_name where name like '_a%'
+              *
+ERROR at line 1:
+ORA-00942: table or view does not exist 
+
+
+SQL> --question 1;
+SQL> select * from emp where emp_name like '_a%';
+
+no rows selected
+
+SQL> --question 1;
+SQL> select * from emp_name where name like '_A%';
+select * from emp_name where name like '_A%'
+              *
+ERROR at line 1:
+ORA-00942: table or view does not exist 
+
+
+SQL> --question 1;
+SQL> select * from emp where emp_name like '_A%';
+
+    EMP_ID DEPT                           EMP_NAME            SALARY DESIGNATION     JOINING_D DOB       CITY                                                                                           
+---------- ------------------------------ --------------- ---------- --------------- --------- --------- ---------------                                                                                
+      1002 cse                            RAM                  80000 Project Leader  11-APR-12 10-MAY-98 Pune                                                                                           
+      1004 cse                            RAMESH               50000 Project Manager 15-APR-12 11-MAY-98 Pune                                                                                           
+
+SQL> --
+SQL> --
+SQL> --question 2;
+SQL> modify table emp
+SP2-0734: unknown command beginning "modify tab..." - rest of line ignored.
+SQL> modify table emp set salary = 50000 where designation = 'Project Leader';
+SP2-0734: unknown command beginning "modify tab..." - rest of line ignored.
+SQL> modify from emp set salary = 50000 where designation = 'Project Leader';
+SP2-0734: unknown command beginning "modify fro..." - rest of line ignored.
+SQL> --
+SQL> --
+SQL> --question 2
+SQL> UPDATE EMP
+  2  SET SALARY = 50000 WHERE DESIGNATION = 'Project Leader';
+
+2 rows updated.
+
+SQL> select * from emp;
+
+    EMP_ID DEPT                           EMP_NAME            SALARY DESIGNATION     JOINING_D DOB       CITY                                                                                           
+---------- ------------------------------ --------------- ---------- --------------- --------- --------- ---------------                                                                                
+      1001 cse                            DEEP                 50000 professor       18-APR-12 12-MAY-98 Pune                                                                                           
+      1002 cse                            RAM                  50000 Project Leader  11-APR-12 10-MAY-98 Pune                                                                                           
+      1003 cse                            DEEPALI              50000 professor       18-APR-12 12-MAY-98 Pune                                                                                           
+      1004 cse                            RAMESH               50000 Project Manager 15-APR-12 11-MAY-98 Pune                                                                                           
+      1005 cse                            SHYAM                50000 Project Leader  11-APR-12 10-MAY-98 Pune                                                                                           
+
+SQL> --question 3
+SQL> --
+SQL> --
+SQL> select avg(salary) from emp;
+
+AVG(SALARY)                                                                                                                                                                                             
+-----------                                                                                                                                                                                             
+      50000                                                                                                                                                                                             
+
+SQL> --
+SQL> --
+SQL> --question 4
+SQL> select emp_id from emp
+  2  where city in ('Pune', 'Nagpur');
+
+    EMP_ID                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+      1001                                                                                                                                                                                              
+      1002                                                                                                                                                                                              
+      1003                                                                                                                                                                                              
+      1004                                                                                                                                                                                              
+      1005                                                                                                                                                                                              
+
+SQL> --
+SQL> --
+SQL> --question 5
+SQL> select emp_name, salary, city=(select city from emp where department= 'HR') from emp
+  2  where salary > 70000;
+select emp_name, salary, city=(select city from emp where department= 'HR') from emp
+                             *
+ERROR at line 1:
+ORA-00923: FROM keyword not found where expected 
+
+
+SQL> --
+SQL> --question 5
+SQL> select emp_name, salary, (select city from emp where department= 'HR') from emp
+  2  where salary > 70000;
+select emp_name, salary, (select city from emp where department= 'HR') from emp
+                                                     *
+ERROR at line 1:
+ORA-00904: "DEPARTMENT": invalid identifier 
+
+
+SQL> --question 5
+SQL> select emp_name, salary, city=(select city from emp where dept= 'HR') from emp
+  2  where salary > 70000;
+select emp_name, salary, city=(select city from emp where dept= 'HR') from emp
+                             *
+ERROR at line 1:
+ORA-00923: FROM keyword not found where expected 
+
+
+SQL> --question 5
+SQL> select emp_name, salary, (select city from emp where dept= 'HR') from emp
+  2  where salary > 70000;
+
+no rows selected
+
+SQL> show user;
+USER is "DEEPALI587"
+SQL> spool off;

@@ -1,0 +1,161 @@
+SQL> show user;
+USER is "DEEPALI587"
+SQL> CREATE TABLE "Challan Header"
+  2  (Challan_no varchar2(6) PRIMARY KEY,
+  3  s_order_no varchar2(6) ,
+  4  challan_date date NOT NULL,
+  5   billed_yn char(1) default 'N' CHECK(billed_yn in ('y', 'n')));
+
+Table created.
+
+SQL> CREATE TABLE Challan_Details
+  2  (Challan_no varchar2(6) REFERENCES "Challan Header"(Challan_no),
+  3  Product_no VARCHAR2(6),
+  4  Qty_disp NUMBER(4,2) NOT NULL);
+
+Table created.
+
+SQL> --QUESTION 01
+SQL> DESC "Challan Header";
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ CHALLAN_NO                                NOT NULL VARCHAR2(6)
+ S_ORDER_NO                                         VARCHAR2(6)
+ CHALLAN_DATE                              NOT NULL DATE
+ BILLED_YN                                          CHAR(1)
+
+SQL> DESC Challan_Details;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ CHALLAN_NO                                         VARCHAR2(6)
+ PRODUCT_NO                                         VARCHAR2(6)
+ QTY_DISP                                  NOT NULL NUMBER(4,2)
+
+SQL> -- QUESTION 2
+SQL> Insert into "Challan Header"
+  2  Values
+  3  ('CH9001', 019001, '12-DEC-95', 'y');
+
+1 row created.
+
+SQL> Insert into "Challan Header"
+  2  Values
+  3  ('CH8656', 046865, '12-NOV-95', 'y');
+
+1 row created.
+
+SQL> Insert into "Challan Header"
+  2  Values
+  3  ('CH3965', 010008, '12-OCT-95', 'y');
+
+1 row created.
+
+SQL> select * from "Challan Header";
+
+CHALLA S_ORDE CHALLAN_D B                                                       
+------ ------ --------- -                                                       
+CH9001 19001  12-DEC-95 y                                                       
+CH8656 46865  12-NOV-95 y                                                       
+CH3965 10008  12-OCT-95 y                                                       
+
+SQL> INSERT INTO Challan_Details
+  2  Values
+  3  ('CH9001', 'P00001', 4);
+
+1 row created.
+
+SQL> INSERT INTO Challan_Details
+  2  Values
+  3  ('CH9001', 'P07965', 1);
+
+1 row created.
+
+SQL> INSERT INTO Challan_Details
+  2  Values
+  3   ('CH9001', 'P07885', 1);
+
+1 row created.
+
+SQL> INSERT INTO Challan_Details
+  2  Values
+  3  ('CH9001', 'P07868', 3);
+
+1 row created.
+
+SQL> INSERT INTO Challan_Details
+  2  Values
+  3  ('CH9001', 'P03453', 4);
+
+1 row created.
+
+SQL> INSERT INTO Challan_Details
+  2  Values
+  3  ('CH9001', 'P00001', 10);
+
+1 row created.
+
+SQL> INSERT INTO Challan_Details
+  2  Values
+  3  ('CH9001', 'P00001', 5);
+
+1 row created.
+
+SQL> INSERT INTO Challan_Details
+  2  Values
+  3  ('CH9001', 'P07975', 2);
+
+1 row created.
+
+SQL> select * from Challan_Details;
+
+CHALLA PRODUC   QTY_DISP                                                        
+------ ------ ----------                                                        
+CH9001 P00001          4                                                        
+CH9001 P07965          1                                                        
+CH9001 P07885          1                                                        
+CH9001 P07868          3                                                        
+CH9001 P03453          4                                                        
+CH9001 P00001         10                                                        
+CH9001 P00001          5                                                        
+CH9001 P07975          2                                                        
+
+8 rows selected.
+
+SQL> --sub questions
+SQL> -- as the table is not given, the SQL queries for the given 5 questions is written as comments
+SQL> --	QUE-01
+SQL> -- ALTER TABLE client_master
+SQL> --ADD CONSTRAINT pk_client_no PRIMARY KEY (client_no);
+SQL> 
+SQL> QUE-02
+SP2-0042: unknown command "QUE-02" - rest of line ignored.
+SQL> --QUE-02
+SQL> --ALTER TABLE client_master
+SQL> --ADD phone_no VARCHAR2(15);
+SQL> 
+SQL> --QUE-03
+SQL> --ALTER TABLE product_master
+SQL> --MODIFY description VARCHAR2(100) NOT NULL;
+SQL> --ALTER TABLE product_master
+SQL> --MODIFY profit_percent NUMBER(5, 2) NOT NULL;
+SQL> --ALTER TABLE product_master
+SQL> --MODIFY sell_price NUMBER(10, 2) NOT NULL;
+SQL> --ALTER TABLE product_master
+SQL> --MODIFY cost_price NUMBER(10, 2) NOT NULL;
+SQL> 
+SQL> --QUE-04
+SQL> --ALTER TABLE client_master
+SQL> --MODIFY client_no VARCHAR2(10);
+SQL> 
+SQL> --QUE-05
+SQL> --SELECT product_no, description
+SQL> --FROM product_master
+SQL> --WHERE profit_percent BETWEEN 20 AND 30;
+SQL> 
+SQL> commit;
+
+Commit complete.
+
+SQL> show user;
+USER is "DEEPALI587"
+SQL> spool off;

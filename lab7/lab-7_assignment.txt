@@ -1,0 +1,514 @@
+SQL> select * from Employees;
+
+EMPLOYEEID NAME                                                                 
+---------- --------------------------------------------------                   
+JOBTITLE                                           DEPARTMENTID     SALARY      
+-------------------------------------------------- ------------ ----------      
+         1 Alice                                                                
+Software Engineer                                           201      70000      
+                                                                                
+         2 Bob                                                                  
+Data Scientist                                              202      75000      
+                                                                                
+         3 Charlie                                                              
+Engineering Manager                                         201      95000      
+                                                                                
+
+EMPLOYEEID NAME                                                                 
+---------- --------------------------------------------------                   
+JOBTITLE                                           DEPARTMENTID     SALARY      
+-------------------------------------------------- ------------ ----------      
+         4 David                                                                
+System Analyst                                              203      72000      
+                                                                                
+         5 Eve                                                                  
+Cybersecurity Analyst                                       204      69000      
+                                                                                
+         6 Frank                                                                
+AI Engineer                                                 202      80000      
+                                                                                
+
+EMPLOYEEID NAME                                                                 
+---------- --------------------------------------------------                   
+JOBTITLE                                           DEPARTMENTID     SALARY      
+-------------------------------------------------- ------------ ----------      
+         7 Grace                                                                
+Cloud Engineer                                              201      73000      
+                                                                                
+         8 Hank                                                                 
+DevOps Engineer                                             205      77000      
+                                                                                
+         9 Ivy                                                                  
+Network Engineer                                                     68000      
+                                                                                
+
+EMPLOYEEID NAME                                                                 
+---------- --------------------------------------------------                   
+JOBTITLE                                           DEPARTMENTID     SALARY      
+-------------------------------------------------- ------------ ----------      
+        10 Jake                                                                 
+Embedded Systems Engineer                                   203      71000      
+                                                                                
+
+10 rows selected.
+
+SQL> show user;
+USER is "DEEPALI587"
+SQL>  set linesize=200;
+SP2-0268: linesize option not a valid number
+SQL>  set linesize 200;
+SQL>  set pagesize 50;
+SQL> select * from employees;
+
+EMPLOYEEID NAME                                               JOBTITLE                                           DEPARTMENTID     SALARY                                                                
+---------- -------------------------------------------------- -------------------------------------------------- ------------ ----------                                                                
+         1 Alice                                              Software Engineer                                           201      70000                                                                
+         2 Bob                                                Data Scientist                                              202      75000                                                                
+         3 Charlie                                            Engineering Manager                                         201      95000                                                                
+         4 David                                              System Analyst                                              203      72000                                                                
+         5 Eve                                                Cybersecurity Analyst                                       204      69000                                                                
+         6 Frank                                              AI Engineer                                                 202      80000                                                                
+         7 Grace                                              Cloud Engineer                                              201      73000                                                                
+         8 Hank                                               DevOps Engineer                                             205      77000                                                                
+         9 Ivy                                                Network Engineer                                                     68000                                                                
+        10 Jake                                               Embedded Systems Engineer                                   203      71000                                                                
+
+10 rows selected.
+
+SQL> --question 1
+SQL> --part 1 : STRING FUNCTIONS
+SQL> SELECT UPPER(Name) AS UppercaseName FROM Employees;
+
+UPPERCASENAME                                                                                                                                                                                           
+--------------------------------------------------                                                                                                                                                      
+ALICE                                                                                                                                                                                                   
+BOB                                                                                                                                                                                                     
+CHARLIE                                                                                                                                                                                                 
+DAVID                                                                                                                                                                                                   
+EVE                                                                                                                                                                                                     
+FRANK                                                                                                                                                                                                   
+GRACE                                                                                                                                                                                                   
+HANK                                                                                                                                                                                                    
+IVY                                                                                                                                                                                                     
+JAKE                                                                                                                                                                                                    
+
+10 rows selected.
+
+SQL> --question 2
+SQL> SELECT LOWER(JobTitle) AS LowercaseJobTitle FROM Employees;
+
+LOWERCASEJOBTITLE                                                                                                                                                                                       
+--------------------------------------------------                                                                                                                                                      
+software engineer                                                                                                                                                                                       
+data scientist                                                                                                                                                                                          
+engineering manager                                                                                                                                                                                     
+system analyst                                                                                                                                                                                          
+cybersecurity analyst                                                                                                                                                                                   
+ai engineer                                                                                                                                                                                             
+cloud engineer                                                                                                                                                                                          
+devops engineer                                                                                                                                                                                         
+network engineer                                                                                                                                                                                        
+embedded systems engineer                                                                                                                                                                               
+
+10 rows selected.
+
+SQL> --question 3
+SQL> SELECT LEFT(Name, 3) AS FirstThreeChars FROM Employees;
+SELECT LEFT(Name, 3) AS FirstThreeChars FROM Employees
+       *
+ERROR at line 1:
+ORA-00904: "LEFT": invalid identifier 
+
+
+SQL> --question 3
+SQL> SELECT EmployeeID, substr(Name,1,3) AS FirstThreeChars FROM Employees;
+
+EMPLOYEEID FIRSTTHREECH                                                                                                                                                                                 
+---------- ------------                                                                                                                                                                                 
+         1 Ali                                                                                                                                                                                          
+         2 Bob                                                                                                                                                                                          
+         3 Cha                                                                                                                                                                                          
+         4 Dav                                                                                                                                                                                          
+         5 Eve                                                                                                                                                                                          
+         6 Fra                                                                                                                                                                                          
+         7 Gra                                                                                                                                                                                          
+         8 Han                                                                                                                                                                                          
+         9 Ivy                                                                                                                                                                                          
+        10 Jak                                                                                                                                                                                          
+
+10 rows selected.
+
+SQL> --question 4
+SQL>  SELECT EmployeeID, substr(Name,-3,3) AS FirstThreeChars FROM Employees;
+
+EMPLOYEEID FIRSTTHREECH                                                                                                                                                                                 
+---------- ------------                                                                                                                                                                                 
+         1 ice                                                                                                                                                                                          
+         2 Bob                                                                                                                                                                                          
+         3 lie                                                                                                                                                                                          
+         4 vid                                                                                                                                                                                          
+         5 Eve                                                                                                                                                                                          
+         6 ank                                                                                                                                                                                          
+         7 ace                                                                                                                                                                                          
+         8 ank                                                                                                                                                                                          
+         9 Ivy                                                                                                                                                                                          
+        10 ake                                                                                                                                                                                          
+
+10 rows selected.
+
+SQL> --question 5
+SQL>  SELECT EmployeeID, LENGTH(Name) AS NameLength FROM Employees;
+
+EMPLOYEEID NAMELENGTH                                                                                                                                                                                   
+---------- ----------                                                                                                                                                                                   
+         1          5                                                                                                                                                                                   
+         2          3                                                                                                                                                                                   
+         3          7                                                                                                                                                                                   
+         4          5                                                                                                                                                                                   
+         5          3                                                                                                                                                                                   
+         6          5                                                                                                                                                                                   
+         7          5                                                                                                                                                                                   
+         8          4                                                                                                                                                                                   
+         9          3                                                                                                                                                                                   
+        10          4                                                                                                                                                                                   
+
+10 rows selected.
+
+SQL> --question 6
+SQL> SELECT EmployeeID, TRIM(Name) AS TrimmedName FROM Employees;
+
+EMPLOYEEID TRIMMEDNAME                                                                                                                                                                                  
+---------- --------------------------------------------------                                                                                                                                           
+         1 Alice                                                                                                                                                                                        
+         2 Bob                                                                                                                                                                                          
+         3 Charlie                                                                                                                                                                                      
+         4 David                                                                                                                                                                                        
+         5 Eve                                                                                                                                                                                          
+         6 Frank                                                                                                                                                                                        
+         7 Grace                                                                                                                                                                                        
+         8 Hank                                                                                                                                                                                         
+         9 Ivy                                                                                                                                                                                          
+        10 Jake                                                                                                                                                                                         
+
+10 rows selected.
+
+SQL> --question 7
+SQL> SELECT EmployeeID, REPLACE(JobTitle, 'Engineer', 'Developer') AS UpdatedJobTitle FROM Employees;
+
+EMPLOYEEID                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+UPDATEDJOBTITLE                                                                                                                                                                                         
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+         1                                                                                                                                                                                              
+Software Developer                                                                                                                                                                                      
+                                                                                                                                                                                                        
+         2                                                                                                                                                                                              
+Data Scientist                                                                                                                                                                                          
+                                                                                                                                                                                                        
+         3                                                                                                                                                                                              
+Developering Manager                                                                                                                                                                                    
+                                                                                                                                                                                                        
+         4                                                                                                                                                                                              
+System Analyst                                                                                                                                                                                          
+                                                                                                                                                                                                        
+         5                                                                                                                                                                                              
+Cybersecurity Analyst                                                                                                                                                                                   
+                                                                                                                                                                                                        
+         6                                                                                                                                                                                              
+AI Developer                                                                                                                                                                                            
+                                                                                                                                                                                                        
+         7                                                                                                                                                                                              
+Cloud Developer                                                                                                                                                                                         
+                                                                                                                                                                                                        
+         8                                                                                                                                                                                              
+DevOps Developer                                                                                                                                                                                        
+                                                                                                                                                                                                        
+         9                                                                                                                                                                                              
+Network Developer                                                                                                                                                                                       
+                                                                                                                                                                                                        
+        10                                                                                                                                                                                              
+Embedded Systems Developer                                                                                                                                                                              
+                                                                                                                                                                                                        
+
+10 rows selected.
+
+SQL> --question 8
+SQL>  SELECT CONCAT(Name, JobTitle) AS NameWithJob FROM Employees;
+
+NAMEWITHJOB                                                                                                                                                                                             
+----------------------------------------------------------------------------------------------------                                                                                                    
+AliceSoftware Engineer                                                                                                                                                                                  
+BobData Scientist                                                                                                                                                                                       
+CharlieEngineering Manager                                                                                                                                                                              
+DavidSystem Analyst                                                                                                                                                                                     
+EveCybersecurity Analyst                                                                                                                                                                                
+FrankAI Engineer                                                                                                                                                                                        
+GraceCloud Engineer                                                                                                                                                                                     
+HankDevOps Engineer                                                                                                                                                                                     
+IvyNetwork Engineer                                                                                                                                                                                     
+JakeEmbedded Systems Engineer                                                                                                                                                                           
+
+10 rows selected.
+
+SQL> --question 9
+SQL> SELECT EmployeeID, SUBSTR(Name, 2, 4) AS SubstringName FROM Employees;
+
+EMPLOYEEID SUBSTRINGNAME                                                                                                                                                                                
+---------- ----------------                                                                                                                                                                             
+         1 lice                                                                                                                                                                                         
+         2 ob                                                                                                                                                                                           
+         3 harl                                                                                                                                                                                         
+         4 avid                                                                                                                                                                                         
+         5 ve                                                                                                                                                                                           
+         6 rank                                                                                                                                                                                         
+         7 race                                                                                                                                                                                         
+         8 ank                                                                                                                                                                                          
+         9 vy                                                                                                                                                                                           
+        10 ake                                                                                                                                                                                          
+
+10 rows selected.
+
+SQL> --PART ONE COMPLETE
+SQL> --
+SQL> --
+SQL> --PART TWO : NUMERIC FUNCTIONS
+SQL> --question 1
+SQL> SELECT Salary, ROUND(Salary, -3) AS RoundedSalary FROM Employees;
+
+    SALARY ROUNDEDSALARY                                                                                                                                                                                
+---------- -------------                                                                                                                                                                                
+     70000         70000                                                                                                                                                                                
+     75000         75000                                                                                                                                                                                
+     95000         95000                                                                                                                                                                                
+     72000         72000                                                                                                                                                                                
+     69000         69000                                                                                                                                                                                
+     80000         80000                                                                                                                                                                                
+     73000         73000                                                                                                                                                                                
+     77000         77000                                                                                                                                                                                
+     68000         68000                                                                                                                                                                                
+     71000         71000                                                                                                                                                                                
+
+10 rows selected.
+
+SQL> --question 2
+SQL> SELECT ABS(MAX(Salary) - MIN(Salary)) AS SalaryDifference FROM Employees;
+
+SALARYDIFFERENCE                                                                                                                                                                                        
+----------------                                                                                                                                                                                        
+           27000                                                                                                                                                                                        
+
+SQL> --question 3
+SQL> SELECT SQRT(MAX(Salary)) AS SqrtHighestSalary FROM Employees;
+
+SQRTHIGHESTSALARY                                                                                                                                                                                       
+-----------------                                                                                                                                                                                       
+         308.2207                                                                                                                                                                                       
+
+SQL> --question 4
+SQL> SELECT FLOOR(RAND() * 100) + 1 AS RandomNumber;
+SELECT FLOOR(RAND() * 100) + 1 AS RandomNumber
+                                             *
+ERROR at line 1:
+ORA-00923: FROM keyword not found where expected 
+
+
+SQL> SELECT FLOOR(RAND() * 100) + 1 AS RandomNumber From employees;
+SELECT FLOOR(RAND() * 100) + 1 AS RandomNumber From employees
+             *
+ERROR at line 1:
+ORA-00904: "RAND": invalid identifier 
+
+
+SQL> --question 4
+SQL> SELECT FLOOR(DBMS_RANDOM.VALUE(1, 101)) AS RandomNumber FROM DUAL;
+
+RANDOMNUMBER                                                                                                                                                                                            
+------------                                                                                                                                                                                            
+          31                                                                                                                                                                                            
+
+SQL> --question 5
+SQL> SELECT Name, LENGTH(Name) AS NameLength FROM Employees;
+
+NAME                                               NAMELENGTH                                                                                                                                           
+-------------------------------------------------- ----------                                                                                                                                           
+Alice                                                       5                                                                                                                                           
+Bob                                                         3                                                                                                                                           
+Charlie                                                     7                                                                                                                                           
+David                                                       5                                                                                                                                           
+Eve                                                         3                                                                                                                                           
+Frank                                                       5                                                                                                                                           
+Grace                                                       5                                                                                                                                           
+Hank                                                        4                                                                                                                                           
+Ivy                                                         3                                                                                                                                           
+Jake                                                        4                                                                                                                                           
+
+10 rows selected.
+
+SQL> --question 6
+SQL> SELECT TRIM(Name) AS TrimmedName FROM Employees;
+
+TRIMMEDNAME                                                                                                                                                                                             
+--------------------------------------------------                                                                                                                                                      
+Alice                                                                                                                                                                                                   
+Bob                                                                                                                                                                                                     
+Charlie                                                                                                                                                                                                 
+David                                                                                                                                                                                                   
+Eve                                                                                                                                                                                                     
+Frank                                                                                                                                                                                                   
+Grace                                                                                                                                                                                                   
+Hank                                                                                                                                                                                                    
+Ivy                                                                                                                                                                                                     
+Jake                                                                                                                                                                                                    
+
+10 rows selected.
+
+SQL> --question 7
+SQL> SELECT REPLACE(JobTitle, 'Engineer', 'Developer') AS UpdatedJobTitle FROM Employees;
+
+UPDATEDJOBTITLE                                                                                                                                                                                         
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Software Developer                                                                                                                                                                                      
+Data Scientist                                                                                                                                                                                          
+Developering Manager                                                                                                                                                                                    
+System Analyst                                                                                                                                                                                          
+Cybersecurity Analyst                                                                                                                                                                                   
+AI Developer                                                                                                                                                                                            
+Cloud Developer                                                                                                                                                                                         
+DevOps Developer                                                                                                                                                                                        
+Network Developer                                                                                                                                                                                       
+Embedded Systems Developer                                                                                                                                                                              
+
+10 rows selected.
+
+SQL> --question 8
+SQL> SELECT CONCAT(Name, ' - ', JobTitle) AS EmployeeJob FROM Employees;
+SELECT CONCAT(Name, ' - ', JobTitle) AS EmployeeJob FROM Employees
+       *
+ERROR at line 1:
+ORA-00909: invalid number of arguments 
+
+
+SQL> --question 8
+SQL> SELECT Name || ' - ' || JobTitle AS EmployeeJob FROM Employees;
+
+EMPLOYEEJOB                                                                                                                                                                                             
+-------------------------------------------------------------------------------------------------------                                                                                                 
+Alice - Software Engineer                                                                                                                                                                               
+Bob - Data Scientist                                                                                                                                                                                    
+Charlie - Engineering Manager                                                                                                                                                                           
+David - System Analyst                                                                                                                                                                                  
+Eve - Cybersecurity Analyst                                                                                                                                                                             
+Frank - AI Engineer                                                                                                                                                                                     
+Grace - Cloud Engineer                                                                                                                                                                                  
+Hank - DevOps Engineer                                                                                                                                                                                  
+Ivy - Network Engineer                                                                                                                                                                                  
+Jake - Embedded Systems Engineer                                                                                                                                                                        
+
+10 rows selected.
+
+SQL> --question 9
+SQL> SELECT LOG(MAX(Salary)) AS LogHighestSalary FROM Employees;
+SELECT LOG(MAX(Salary)) AS LogHighestSalary FROM Employees
+       *
+ERROR at line 1:
+ORA-00909: invalid number of arguments 
+
+
+SQL> --question 9
+SQL> SELECT LN(MAX(Salary)) AS LogHighestSalary FROM Employees;
+
+LOGHIGHESTSALARY                                                                                                                                                                                        
+----------------                                                                                                                                                                                        
+      11.4616322                                                                                                                                                                                        
+
+SQL> --PART TWO COMPLETE
+SQL> --
+SQL> --
+SQL> PART THREE: DATE FUNCTIONS
+SP2-0734: unknown command beginning "PART THREE..." - rest of line ignored.
+SQL> --PART THREE: DATE FUNCTIONS
+SQL> --
+SQL> --question 1
+SQL> SELECT CURRENT_DATE AS CurrentDate FROM DUAL;
+
+CURRENTDA                                                                                                                                                                                               
+---------                                                                                                                                                                                               
+11-MAR-25                                                                                                                                                                                               
+
+SQL> --question 2
+SQL> SELECT SYSTIMESTAMP AS CurrentTime FROM DUAL;
+
+CURRENTTIME                                                                                                                                                                                             
+---------------------------------------------------------------------------                                                                                                                             
+11-MAR-25 12.44.02.073000 PM +05:30                                                                                                                                                                     
+
+SQL> --question 3
+SQL> SELECT TO_CHAR(SYSDATE, 'Day') AS DayOfWeek FROM DUAL;
+
+DAYOFWEEK                                                                                                                                                                                               
+------------------------------------                                                                                                                                                                    
+Tuesday                                                                                                                                                                                                 
+
+SQL> --question 4
+SQL> SELECT EXTRACT(YEAR FROM SYSDATE) AS CurrentYear FROM DUAL;
+
+CURRENTYEAR                                                                                                                                                                                             
+-----------                                                                                                                                                                                             
+       2025                                                                                                                                                                                             
+
+SQL> --question 5
+SQL> SELECT EXTRACT(MONTH FROM SYSDATE) AS CurrentMonth FROM DUAL;
+
+CURRENTMONTH                                                                                                                                                                                            
+------------                                                                                                                                                                                            
+           3                                                                                                                                                                                            
+
+SQL> --question 6
+SQL> SELECT DATE1, DATE2, (DATE1 - DATE2) AS DaysDifference FROM SomeTable;
+SELECT DATE1, DATE2, (DATE1 - DATE2) AS DaysDifference FROM SomeTable
+                                                            *
+ERROR at line 1:
+ORA-00942: table or view does not exist 
+
+
+SQL> --question 6
+SQL> SELECT DATE1, DATE2, (DATE1 - DATE2) AS DaysDifference FROM employees;
+SELECT DATE1, DATE2, (DATE1 - DATE2) AS DaysDifference FROM employees
+                              *
+ERROR at line 1:
+ORA-00904: "DATE2": invalid identifier 
+
+
+SQL> --question 7
+SQL> SELECT SYSDATE + 10 AS DateAfter10Days FROM DUAL;
+
+DATEAFTER                                                                                                                                                                                               
+---------                                                                                                                                                                                               
+21-MAR-25                                                                                                                                                                                               
+
+SQL> --question 8
+SQL> SELECT ADD_MONTHS(SYSDATE, -5) AS DateMinus5Months FROM DUAL;
+
+DATEMINUS                                                                                                                                                                                               
+---------                                                                                                                                                                                               
+11-OCT-24                                                                                                                                                                                               
+
+SQL> --question 6
+SQL> SELECT DATE1, DATE2, (DATE1 - DATE2) AS DaysDifference FROM employees;
+SELECT DATE1, DATE2, (DATE1 - DATE2) AS DaysDifference FROM employees
+                              *
+ERROR at line 1:
+ORA-00904: "DATE2": invalid identifier 
+
+
+SQL> --question 6
+SQL> --SELECT DATE1, DATE2, (DATE1 - DATE2) AS DaysDifference FROM SomeTable;
+SQL> --
+SQL> --PART THREE COMPLETE
+SQL> commit;
+
+Commit complete.
+
+SQL> show user;
+USER is "DEEPALI587"
+SQL> spool off;

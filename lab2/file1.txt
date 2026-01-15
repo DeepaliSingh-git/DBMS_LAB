@@ -1,0 +1,217 @@
+SQL> show user;
+USER is "DEEPALI587"
+SQL> create table STUDENT(ID number(10), NAME varchar(30), ADDRESS varchar(100));
+
+Table created.
+
+SQL> desc STUDENT;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ ID                                                 NUMBER(10)
+ NAME                                               VARCHAR2(30)
+ ADDRESS                                            VARCHAR2(100)
+
+SQL> ALTER TABLE STUDENT
+  2  ADD CGPA NUMBER(4,2);
+
+Table altered.
+
+SQL> desc STUDENT;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ ID                                                 NUMBER(10)
+ NAME                                               VARCHAR2(30)
+ ADDRESS                                            VARCHAR2(100)
+ CGPA                                               NUMBER(4,2)
+
+SQL> ALTER TABLE STUDENT
+  2  MODIFY ID number(8);
+
+Table altered.
+
+SQL> ALTER TABLE STUDENT
+  2  DROP COLUMN ADDRESS;
+
+Table altered.
+
+SQL> desc STUDENT;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ ID                                                 NUMBER(8)
+ NAME                                               VARCHAR2(30)
+ CGPA                                               NUMBER(4,2)
+
+SQL> ALTER TABLE STUDENT
+  2  RENAME COLUMN ID TO ROLL_NO;
+
+Table altered.
+
+SQL> DESC STUDENT;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ ROLL_NO                                            NUMBER(8)
+ NAME                                               VARCHAR2(30)
+ CGPA                                               NUMBER(4,2)
+
+SQL> insert into STUDENT values(&ROLL_NO, '&NAME', &CGPA)
+  2  ;
+Enter value for roll_no: 1587
+Enter value for name: RAM
+Enter value for cgpa: 9.02
+old   1: insert into STUDENT values(&ROLL_NO, '&NAME', &CGPA)
+new   1: insert into STUDENT values(1587, 'RAM', 9.02)
+
+1 row created.
+
+SQL> /
+Enter value for roll_no: 1687
+Enter value for name: DEEP
+Enter value for cgpa: 9.80
+old   1: insert into STUDENT values(&ROLL_NO, '&NAME', &CGPA)
+new   1: insert into STUDENT values(1687, 'DEEP', 9.80)
+
+1 row created.
+
+SQL> select * from STUDENT;
+
+   ROLL_NO NAME                                 CGPA                            
+---------- ------------------------------ ----------                            
+      1587 RAM                                  9.02                            
+      1687 DEEP                                  9.8                            
+
+SQL> UPDATE STUDENT SET ROLL_NO=101;
+
+2 rows updated.
+
+SQL> select * from STUDENT;
+
+   ROLL_NO NAME                                 CGPA                            
+---------- ------------------------------ ----------                            
+       101 RAM                                  9.02                            
+       101 DEEP                                  9.8                            
+
+SQL> UPDATE STUDENT SET ROLL_NO=101
+  2  where name ='RAM';
+
+1 row updated.
+
+SQL> select * from STUDENT;
+
+   ROLL_NO NAME                                 CGPA                            
+---------- ------------------------------ ----------                            
+       101 RAM                                  9.02                            
+       101 DEEP                                  9.8                            
+
+SQL> UPDATE STUDENT SET ROLL_NO=101
+  2  ;
+
+2 rows updated.
+
+SQL> UPDATE STUDENT SET ROLL_NO=100
+  2  where name ='RAM';
+
+1 row updated.
+
+SQL> select * from STUDENT;
+
+   ROLL_NO NAME                                 CGPA                            
+---------- ------------------------------ ----------                            
+       100 RAM                                  9.02                            
+       101 DEEP                                  9.8                            
+
+SQL> DELETE FROM STUDENT WHERE NAME='RAM';
+
+1 row deleted.
+
+SQL> select * from STUDENT;
+
+   ROLL_NO NAME                                 CGPA                            
+---------- ------------------------------ ----------                            
+       101 DEEP                                  9.8                            
+
+SQL> insert into STUDENT values(&ROLL_NO, '&NAME', &CGPA);
+Enter value for roll_no: 102
+Enter value for name: SHYAM
+Enter value for cgpa: 9.88
+old   1: insert into STUDENT values(&ROLL_NO, '&NAME', &CGPA)
+new   1: insert into STUDENT values(102, 'SHYAM', 9.88)
+
+1 row created.
+
+SQL> select * from STUDENT;
+
+   ROLL_NO NAME                                 CGPA                            
+---------- ------------------------------ ----------                            
+       101 DEEP                                  9.8                            
+       102 SHYAM                                9.88                            
+
+SQL> SELECT ROLL_NO,NAME FROM STUDENT;
+
+   ROLL_NO NAME                                                                 
+---------- ------------------------------                                       
+       101 DEEP                                                                 
+       102 SHYAM                                                                
+
+SQL> SELECT ROLL_NO||''||NAME FROM STUDENT;
+
+ROLL_NO||''||NAME                                                               
+----------------------------------------------------------------------          
+101DEEP                                                                         
+102SHYAM                                                                        
+
+SQL> SELECT ROLL_NO||'  '||NAME FROM STUDENT;
+
+ROLL_NO||''||NAME                                                               
+------------------------------------------------------------------------        
+101  DEEP                                                                       
+102  SHYAM                                                                      
+
+SQL> SELECT ROLL_NO||'  '||NAME as [Als] FROM STUDENT;
+SELECT ROLL_NO||'  '||NAME as [Als] FROM STUDENT
+                              *
+ERROR at line 1:
+ORA-00923: FROM keyword not found where expected 
+
+
+SQL> SELECT ROLL_NO||'  '||NAME as "INFORMATION" FROM STUDENT;
+
+INFORMATION                                                                     
+------------------------------------------------------------------------        
+101  DEEP                                                                       
+102  SHYAM                                                                      
+
+SQL> select * from STUDENT WHERE CGPA>9;
+
+   ROLL_NO NAME                                 CGPA                            
+---------- ------------------------------ ----------                            
+       101 DEEP                                  9.8                            
+       102 SHYAM                                9.88                            
+
+SQL> select * from STUDENT WHERE CGPA=9;
+
+no rows selected
+
+SQL> select * from STUDENT WHERE CGPA=9.8;
+
+   ROLL_NO NAME                                 CGPA                            
+---------- ------------------------------ ----------                            
+       101 DEEP                                  9.8                            
+
+SQL> select * from STUDENT WHERE CGPA>9 AND ROLL_NO=102;
+
+   ROLL_NO NAME                                 CGPA                            
+---------- ------------------------------ ----------                            
+       102 SHYAM                                9.88                            
+
+SQL> select * from STUDENT WHERE CGPA>9 OR ROLL_NO=101;
+
+   ROLL_NO NAME                                 CGPA                            
+---------- ------------------------------ ----------                            
+       101 DEEP                                  9.8                            
+       102 SHYAM                                9.88                            
+
+SQL> commit;
+
+Commit complete.
+
+SQL> spool off;

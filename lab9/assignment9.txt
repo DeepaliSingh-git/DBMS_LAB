@@ -1,0 +1,16 @@
+SQL> show user;
+USER is "DEEPALI587"
+SQL> declare
+  2  /
+declare
+      *
+ERROR at line 1:
+ORA-06550: line 1, column 7: 
+PLS-00103: Encountered the symbol "end-of-file" when expecting one of the 
+following: 
+begin function pragma procedure subtype type <an identifier> 
+<a double-quoted delimited-identifier> current cursor delete 
+exists prior 
+
+
+SQL> spool c:\DBMS_LAB\lab9\assignment.txt;

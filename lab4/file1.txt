@@ -1,0 +1,367 @@
+SQL> show user;
+USER is "DEEPALI587"
+SQL> CREATE TABLE EMP
+  2  (EMP_ID NUMBER(10),
+  3  NAME VARCHAR(30),
+  4  DEPARTMENT VARCHAR(30),
+  5  GENDER VARCHAR(10),
+  6  SALARY NUMBER(8),
+  7  BONUS NUMBER(5),
+  8  DATE_OF_JOIN DATE);
+CREATE TABLE EMP
+             *
+ERROR at line 1:
+ORA-00955: name is already used by an existing object 
+
+
+SQL> drop table EMP;
+
+Table dropped.
+
+SQL> CREATE TABLE EMP
+  2  (EMP_ID NUMBER(10),
+  3  NAME VARCHAR(30),
+  4  DEPARTMENT VARCHAR(30),
+  5  GENDER VARCHAR(10),
+  6  SALARY NUMBER(8),
+  7  BONUS NUMBER(5),
+  8  DATE_OF_JOIN DATE);
+
+Table created.
+
+SQL> insert into EMP1 values(&EMP_ID, '&NAME','&DEPARTMENT', '&GENDER', &SALARY, &BONUS, '&DATE');
+Enter value for emp_id: 240003
+Enter value for name: FAHIM
+Enter value for department: CS
+Enter value for gender: MALE
+Enter value for salary: 1000000
+Enter value for bonus: 75000
+Enter value for date: 12-SEP-2024
+old   1: insert into EMP1 values(&EMP_ID, '&NAME','&DEPARTMENT', '&GENDER', &SALARY, &BONUS, '&DATE')
+new   1: insert into EMP1 values(240003, 'FAHIM','CS', 'MALE', 1000000, 75000, '12-SEP-2024')
+insert into EMP1 values(240003, 'FAHIM','CS', 'MALE', 1000000, 75000, '12-SEP-2024')
+            *
+ERROR at line 1:
+ORA-00942: table or view does not exist 
+
+
+SQL> /
+Enter value for emp_id: 24003
+Enter value for name: FAHIM
+Enter value for department: CS
+Enter value for gender: MALE
+Enter value for salary: 1000000
+Enter value for bonus: 75000
+Enter value for date: '12-SEP-2024'
+old   1: insert into EMP1 values(&EMP_ID, '&NAME','&DEPARTMENT', '&GENDER', &SALARY, &BONUS, '&DATE')
+new   1: insert into EMP1 values(24003, 'FAHIM','CS', 'MALE', 1000000, 75000, ''12-SEP-2024'')
+insert into EMP1 values(24003, 'FAHIM','CS', 'MALE', 1000000, 75000, ''12-SEP-2024'')
+                                                                       *
+ERROR at line 1:
+ORA-00917: missing comma 
+
+
+SQL> insert into EMP values(&EMP_ID, '&NAME','&DEPARTMENT', '&GENDER', &SALARY, &BONUS, '&DATE');
+Enter value for emp_id: 24003
+Enter value for name: FAHIM
+Enter value for department: CS
+Enter value for gender: MALE
+Enter value for salary: 1000000
+Enter value for bonus: 75000
+Enter value for date: '12-SEP-2024'
+old   1: insert into EMP values(&EMP_ID, '&NAME','&DEPARTMENT', '&GENDER', &SALARY, &BONUS, '&DATE')
+new   1: insert into EMP values(24003, 'FAHIM','CS', 'MALE', 1000000, 75000, ''12-SEP-2024'')
+insert into EMP values(24003, 'FAHIM','CS', 'MALE', 1000000, 75000, ''12-SEP-2024'')
+                                                                      *
+ERROR at line 1:
+ORA-00917: missing comma 
+
+
+SQL> /
+Enter value for emp_id: 24003
+Enter value for name: FAHIM
+Enter value for department: CS
+Enter value for gender: 1000000
+Enter value for salary: 75000
+Enter value for bonus: 75000
+Enter value for date: 12-SEP-2024
+old   1: insert into EMP values(&EMP_ID, '&NAME','&DEPARTMENT', '&GENDER', &SALARY, &BONUS, '&DATE')
+new   1: insert into EMP values(24003, 'FAHIM','CS', '1000000', 75000, 75000, '12-SEP-2024')
+
+1 row created.
+
+SQL> /
+Enter value for emp_id: 24004
+Enter value for name: REET
+Enter value for department: IT
+Enter value for gender: FEMALE
+Enter value for salary: 1000000
+Enter value for bonus: 80000
+Enter value for date: 12-MAY-2024
+old   1: insert into EMP values(&EMP_ID, '&NAME','&DEPARTMENT', '&GENDER', &SALARY, &BONUS, '&DATE')
+new   1: insert into EMP values(24004, 'REET','IT', 'FEMALE', 1000000, 80000, '12-MAY-2024')
+
+1 row created.
+
+SQL> /
+Enter value for emp_id: 240099
+Enter value for name: GEET
+Enter value for department: CS
+Enter value for gender: FEMALE
+Enter value for salary: 2000000
+Enter value for bonus: 75000
+Enter value for date: 12-SEP-2024
+old   1: insert into EMP values(&EMP_ID, '&NAME','&DEPARTMENT', '&GENDER', &SALARY, &BONUS, '&DATE')
+new   1: insert into EMP values(240099, 'GEET','CS', 'FEMALE', 2000000, 75000, '12-SEP-2024')
+
+1 row created.
+
+SQL> /
+Enter value for emp_id: 240088
+Enter value for name: MOHAN
+Enter value for department: CIVIL
+Enter value for gender: MALE
+Enter value for salary: 80000
+Enter value for bonus: 5000
+Enter value for date: 12-MAY-2024
+old   1: insert into EMP values(&EMP_ID, '&NAME','&DEPARTMENT', '&GENDER', &SALARY, &BONUS, '&DATE')
+new   1: insert into EMP values(240088, 'MOHAN','CIVIL', 'MALE', 80000, 5000, '12-MAY-2024')
+
+1 row created.
+
+SQL> /
+Enter value for emp_id: 240076
+Enter value for name: MEENA
+Enter value for department: CS
+Enter value for gender: FEMALE
+Enter value for salary: 2050000
+Enter value for bonus: 50000
+Enter value for date: 12-MAY-2024
+old   1: insert into EMP values(&EMP_ID, '&NAME','&DEPARTMENT', '&GENDER', &SALARY, &BONUS, '&DATE')
+new   1: insert into EMP values(240076, 'MEENA','CS', 'FEMALE', 2050000, 50000, '12-MAY-2024')
+
+1 row created.
+
+SQL> /
+Enter value for emp_id: 240097
+Enter value for name: DEEPAK
+Enter value for department: CS
+Enter value for gender: MALE
+Enter value for salary: 2500000
+Enter value for bonus: 80000
+Enter value for date: 12-MAY-2024
+old   1: insert into EMP values(&EMP_ID, '&NAME','&DEPARTMENT', '&GENDER', &SALARY, &BONUS, '&DATE')
+new   1: insert into EMP values(240097, 'DEEPAK','CS', 'MALE', 2500000, 80000, '12-MAY-2024')
+
+1 row created.
+
+SQL> SELECT * FROM EMP;
+
+    EMP_ID NAME                           DEPARTMENT                            
+---------- ------------------------------ ------------------------------        
+GENDER         SALARY      BONUS DATE_OF_J                                      
+---------- ---------- ---------- ---------                                      
+     24003 FAHIM                          CS                                    
+1000000         75000      75000 12-SEP-24                                      
+                                                                                
+     24004 REET                           IT                                    
+FEMALE        1000000      80000 12-MAY-24                                      
+                                                                                
+    240099 GEET                           CS                                    
+FEMALE        2000000      75000 12-SEP-24                                      
+                                                                                
+
+    EMP_ID NAME                           DEPARTMENT                            
+---------- ------------------------------ ------------------------------        
+GENDER         SALARY      BONUS DATE_OF_J                                      
+---------- ---------- ---------- ---------                                      
+    240088 MOHAN                          CIVIL                                 
+MALE            80000       5000 12-MAY-24                                      
+                                                                                
+    240076 MEENA                          CS                                    
+FEMALE        2050000      50000 12-MAY-24                                      
+                                                                                
+    240097 DEEPAK                         CS                                    
+MALE          2500000      80000 12-MAY-24                                      
+                                                                                
+
+6 rows selected.
+
+SQL> SET LINESIZE 200;
+SQL> SET PAGESIZE 20;
+SQL> SELECT * FROM EMP;
+
+    EMP_ID NAME                           DEPARTMENT                     GENDER         SALARY      BONUS DATE_OF_J                                                                                     
+---------- ------------------------------ ------------------------------ ---------- ---------- ---------- ---------                                                                                     
+     24003 FAHIM                          CS                             1000000         75000      75000 12-SEP-24                                                                                     
+     24004 REET                           IT                             FEMALE        1000000      80000 12-MAY-24                                                                                     
+    240099 GEET                           CS                             FEMALE        2000000      75000 12-SEP-24                                                                                     
+    240088 MOHAN                          CIVIL                          MALE            80000       5000 12-MAY-24                                                                                     
+    240076 MEENA                          CS                             FEMALE        2050000      50000 12-MAY-24                                                                                     
+    240097 DEEPAK                         CS                             MALE          2500000      80000 12-MAY-24                                                                                     
+
+6 rows selected.
+
+SQL> --QUESTION 1
+SQL> SELECT COUNT(*) FROM EMP
+  2  WHERE DEPARTMENT ='CSE' AND SALARY BETWEEN 80000AND 100000;
+
+  COUNT(*)                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+         0                                                                                                                                                                                              
+
+SQL> -- AFTER UPDATING THE VALUES OF SALARY FOE QUE 1
+SQL> UPDATE EMP
+  2  SET SALARY = 90000 WHERE EMP_ID = 24003 OR 24004;
+SET SALARY = 90000 WHERE EMP_ID = 24003 OR 24004
+                                               *
+ERROR at line 2:
+ORA-00920: invalid relational operator 
+
+
+SQL> UPDATE EMP
+  2  SET SALARY = 90000 WHERE EMP_ID = 24003;
+
+1 row updated.
+
+SQL> UPDATE EMP
+  2  SET SALARY = 95000 WHERE EMP_ID = 24004;
+
+1 row updated.
+
+SQL> SELECT COUNT(*) FROM EMP
+  2  WHERE DEPARTMENT ='CSE' AND SALARY BETWEEN 80000AND 100000;
+
+  COUNT(*)                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+         0                                                                                                                                                                                              
+
+SQL> SELECT COUNT(*) FROM EMP
+  2  WHERE DEPARTMENT ='CS' AND SALARY BETWEEN 80000AND 100000;
+
+  COUNT(*)                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+         1                                                                                                                                                                                              
+
+SQL> SELECT * FROM EMP;
+
+    EMP_ID NAME                           DEPARTMENT                     GENDER         SALARY      BONUS DATE_OF_J                                                                                     
+---------- ------------------------------ ------------------------------ ---------- ---------- ---------- ---------                                                                                     
+     24003 FAHIM                          CS                             1000000         90000      75000 12-SEP-24                                                                                     
+     24004 REET                           IT                             FEMALE          95000      80000 12-MAY-24                                                                                     
+    240099 GEET                           CS                             FEMALE        2000000      75000 12-SEP-24                                                                                     
+    240088 MOHAN                          CIVIL                          MALE            80000       5000 12-MAY-24                                                                                     
+    240076 MEENA                          CS                             FEMALE        2050000      50000 12-MAY-24                                                                                     
+    240097 DEEPAK                         CS                             MALE          2500000      80000 12-MAY-24                                                                                     
+
+6 rows selected.
+
+SQL> --QUESTION 1
+SQL> SELECT COUNT(*) FROM EMP
+  2  WHERE DEPARTMENT ='CS' AND SALARY BETWEEN 80000AND 100000;
+
+  COUNT(*)                                                                                                                                                                                              
+----------                                                                                                                                                                                              
+         1                                                                                                                                                                                              
+
+SQL> --QUESTION 2
+SQL> SELECT * FROM EMP
+  2  WHERE (SALARY BETWEEN 80000 AND 100000) AND (BONUS BETWEEN 80000 AND 100000);
+
+    EMP_ID NAME                           DEPARTMENT                     GENDER         SALARY      BONUS DATE_OF_J                                                                                     
+---------- ------------------------------ ------------------------------ ---------- ---------- ---------- ---------                                                                                     
+     24004 REET                           IT                             FEMALE          95000      80000 12-MAY-24                                                                                     
+
+SQL> --QUESTION 3
+SQL> SELECT MAX(BONUS) AS 'M'MAXIMUN_BONUS" FROM EMP;
+ERROR:
+ORA-01740: missing double quote in identifier 
+
+
+SQL> --QUESTION 3
+SQL> SELECT MAX(BONUS) AS "MAXIMUN_BONUS" FROM EMP;
+
+MAXIMUN_BONUS                                                                                                                                                                                           
+-------------                                                                                                                                                                                           
+        80000                                                                                                                                                                                           
+
+SQL> --QUESTION 4
+SQL> SELECT DEPARTMENT, AVG(SALARY) FROM EMP
+  2  GROUP BY DEPARTMENT;
+
+DEPARTMENT                     AVG(SALARY)                                                                                                                                                              
+------------------------------ -----------                                                                                                                                                              
+IT                                   95000                                                                                                                                                              
+CS                                 1660000                                                                                                                                                              
+CIVIL                                80000                                                                                                                                                              
+
+SQL> -- QUESTION 5
+SQL> SELECT DEPARTMENT FROM EMP
+  2  WHERE SALARY= (SELECT MAX(SALARY) FROM EMP);
+
+DEPARTMENT                                                                                                                                                                                              
+------------------------------                                                                                                                                                                          
+CS                                                                                                                                                                                                      
+
+SQL> SELECT MAX(SALARY) FROM EMP
+  2  WHERE SALARY<(SELECT MAX(SALARY) FROM EMP);
+
+MAX(SALARY)                                                                                                                                                                                             
+-----------                                                                                                                                                                                             
+    2050000                                                                                                                                                                                             
+
+SQL> --QUESTION 6
+SQL> SELECT MAX(SALARY) FROM EMP
+  2  WHERE SALARY<(SELECT MAX(SALARY) FROM EMP);
+
+MAX(SALARY)                                                                                                                                                                                             
+-----------                                                                                                                                                                                             
+    2050000                                                                                                                                                                                             
+
+SQL> --QUESTION 7
+SQL> SELECT NAME, DEPARTMENT,
+  2  CASE
+  3  	WHEN SALARY>100000 THEN 'HIGH'
+  4  	WHEN SALARY>50000 AND SALARY <100000 THEN 'MEDIUM'
+  5  	ELSE 'LOW'
+  6  END
+  7  	 AS MESSAGE FROM EMP;
+
+NAME                           DEPARTMENT                     MESSAG                                                                                                                                    
+------------------------------ ------------------------------ ------                                                                                                                                    
+FAHIM                          CS                             MEDIUM                                                                                                                                    
+REET                           IT                             MEDIUM                                                                                                                                    
+GEET                           CS                             HIGH                                                                                                                                      
+MOHAN                          CIVIL                          MEDIUM                                                                                                                                    
+MEENA                          CS                             HIGH                                                                                                                                      
+DEEPAK                         CS                             HIGH                                                                                                                                      
+
+6 rows selected.
+
+SQL> --QUESTION 8
+SQL> SELECT EMP_ID||' '||NAME||' '||DATE_OF_JOIN AS "EMP_ID NAME DATE_OF_JOIN" FROM EMP;
+
+EMP_ID NAME DATE_OF_JOIN                                                                                                                                                                                
+------------------------------------------------------------------------------------------                                                                                                              
+24003 FAHIM 12-SEP-24                                                                                                                                                                                   
+24004 REET 12-MAY-24                                                                                                                                                                                    
+240099 GEET 12-SEP-24                                                                                                                                                                                   
+240088 MOHAN 12-MAY-24                                                                                                                                                                                  
+240076 MEENA 12-MAY-24                                                                                                                                                                                  
+240097 DEEPAK 12-MAY-24                                                                                                                                                                                 
+
+6 rows selected.
+
+SQL> SHOW USER;
+USER is "DEEPALI587"
+SQL> COMMIT;
+
+Commit complete.
+
+SQL> SELECT CURRENT_TIMESTAMP FROM DUAL;
+
+CURRENT_TIMESTAMP                                                                                                                                                                                       
+---------------------------------------------------------------------------                                                                                                                             
+21-JAN-25 03.32.50.572000 PM +05:30                                                                                                                                                                     
+
+SQL> SPOOL OFF;

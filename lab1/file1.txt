@@ -1,0 +1,554 @@
+SQL> show user;
+USER is "DEEPALI587"
+SQL> create table EMP (emp_id number(b), ename varchar(30),  hrd date, address varchar(30));
+create table EMP (emp_id number(b), ename varchar(30),  hrd date, address varchar(30))
+                                *
+ERROR at line 1:
+ORA-01727: numeric precision specifier is out of range (1 to 38) 
+
+
+SQL> create table EMP(emp_id number(5), ename varchar(30), hrd date, address varchar(30));
+
+Table created.
+
+SQL> desc EMP;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ EMP_ID                                             NUMBER(5)
+ ENAME                                              VARCHAR2(30)
+ HRD                                                DATE
+ ADDRESS                                            VARCHAR2(30)
+
+SQL> select * from EMP;
+
+no rows selected
+
+SQL> insert into EMP values(23114, 'Deepali', '12-June-24', 'BBSR');
+
+1 row created.
+
+SQL> insert into EMP values(23115, ' Shreya', ,13-June-24,,'BBSR');
+insert into EMP values(23115, ' Shreya', ,13-June-24,,'BBSR')
+                                         *
+ERROR at line 1:
+ORA-00936: missing expression 
+
+
+SQL> inser into EMP values(23115, 'Shreya', '13-June-24', 'BBSR');
+SP2-0734: unknown command beginning "inser into..." - rest of line ignored.
+SQL> insert into EMP values(23115, 'Shreya', '13-June-24', 'BBSR');
+
+1 row created.
+
+SQL> insert into EMP values(23113, 'Saina', '13-June-24','BBSR');
+
+1 row created.
+
+SQL> set linesize 200;
+SQL> set pagesize 20;
+SQL> select * from EMP;
+
+    EMP_ID ENAME                          HRD       ADDRESS                                                                                                                                             
+---------- ------------------------------ --------- ------------------------------                                                                                                                      
+     23114 Deepali                        12-JUN-24 BBSR                                                                                                                                                
+     23115 Shreya                         13-JUN-24 BBSR                                                                                                                                                
+     23113 Saina                          13-JUN-24 BBSR                                                                                                                                                
+
+SQL> insert into EMP values(23112, 'Sanjana','12-June-24','BBSR');
+
+1 row created.
+
+SQL> insert into EMP values(23111, 'Tanisha', '11-June-24', 'BBSR');
+
+1 row created.
+
+SQL> select * from EMP;
+
+    EMP_ID ENAME                          HRD       ADDRESS                                                                                                                                             
+---------- ------------------------------ --------- ------------------------------                                                                                                                      
+     23114 Deepali                        12-JUN-24 BBSR                                                                                                                                                
+     23115 Shreya                         13-JUN-24 BBSR                                                                                                                                                
+     23113 Saina                          13-JUN-24 BBSR                                                                                                                                                
+     23112 Sanjana                        12-JUN-24 BBSR                                                                                                                                                
+     23111 Tanisha                        11-JUN-24 BBSR                                                                                                                                                
+
+SQL> insert into EMP values(& emp_id, &ename, &hrd, &address);
+Enter value for emp_id: 23110
+Enter value for ename: Mahi
+Enter value for hrd: 12-June-24
+Enter value for address: BBSR
+old   1: insert into EMP values(& emp_id, &ename, &hrd, &address)
+new   1: insert into EMP values(23110, Mahi, 12-June-24, BBSR)
+insert into EMP values(23110, Mahi, 12-June-24, BBSR)
+                                                *
+ERROR at line 1:
+ORA-00984: column not allowed here 
+
+
+SQL> insert into EMP values(&emp_id, '&ename', '&hrd', '&address');
+Enter value for emp_id: 23110
+Enter value for ename: Mahi
+Enter value for hrd: 12-June-23
+Enter value for address: BBSR
+old   1: insert into EMP values(&emp_id, '&ename', '&hrd', '&address')
+new   1: insert into EMP values(23110, 'Mahi', '12-June-23', 'BBSR')
+
+1 row created.
+
+SQL> /
+Enter value for emp_id: 24113
+Enter value for ename: Jaspreet
+Enter value for hrd: 12-June-24
+Enter value for address: Kolkata
+old   1: insert into EMP values(&emp_id, '&ename', '&hrd', '&address')
+new   1: insert into EMP values(24113, 'Jaspreet', '12-June-24', 'Kolkata')
+
+1 row created.
+
+SQL> select * from EMP;
+
+    EMP_ID ENAME                          HRD       ADDRESS                                                                                                                                             
+---------- ------------------------------ --------- ------------------------------                                                                                                                      
+     23114 Deepali                        12-JUN-24 BBSR                                                                                                                                                
+     23115 Shreya                         13-JUN-24 BBSR                                                                                                                                                
+     23113 Saina                          13-JUN-24 BBSR                                                                                                                                                
+     23112 Sanjana                        12-JUN-24 BBSR                                                                                                                                                
+     23111 Tanisha                        11-JUN-24 BBSR                                                                                                                                                
+     23110 Mahi                           12-JUN-23 BBSR                                                                                                                                                
+     24113 Jaspreet                       12-JUN-24 Kolkata                                                                                                                                             
+
+7 rows selected.
+
+SQL> \
+SP2-0042: unknown command "\" - rest of line ignored.
+SQL> /
+
+    EMP_ID ENAME                          HRD       ADDRESS                                                                                                                                             
+---------- ------------------------------ --------- ------------------------------                                                                                                                      
+     23114 Deepali                        12-JUN-24 BBSR                                                                                                                                                
+     23115 Shreya                         13-JUN-24 BBSR                                                                                                                                                
+     23113 Saina                          13-JUN-24 BBSR                                                                                                                                                
+     23112 Sanjana                        12-JUN-24 BBSR                                                                                                                                                
+     23111 Tanisha                        11-JUN-24 BBSR                                                                                                                                                
+     23110 Mahi                           12-JUN-23 BBSR                                                                                                                                                
+     24113 Jaspreet                       12-JUN-24 Kolkata                                                                                                                                             
+
+7 rows selected.
+
+SQL> /
+
+    EMP_ID ENAME                          HRD       ADDRESS                                                                                                                                             
+---------- ------------------------------ --------- ------------------------------                                                                                                                      
+     23114 Deepali                        12-JUN-24 BBSR                                                                                                                                                
+     23115 Shreya                         13-JUN-24 BBSR                                                                                                                                                
+     23113 Saina                          13-JUN-24 BBSR                                                                                                                                                
+     23112 Sanjana                        12-JUN-24 BBSR                                                                                                                                                
+     23111 Tanisha                        11-JUN-24 BBSR                                                                                                                                                
+     23110 Mahi                           12-JUN-23 BBSR                                                                                                                                                
+     24113 Jaspreet                       12-JUN-24 Kolkata                                                                                                                                             
+
+7 rows selected.
+
+SQL> select emp_id, ename from EMP;
+
+    EMP_ID ENAME                                                                                                                                                                                        
+---------- ------------------------------                                                                                                                                                               
+     23114 Deepali                                                                                                                                                                                      
+     23115 Shreya                                                                                                                                                                                       
+     23113 Saina                                                                                                                                                                                        
+     23112 Sanjana                                                                                                                                                                                      
+     23111 Tanisha                                                                                                                                                                                      
+     23110 Mahi                                                                                                                                                                                         
+     24113 Jaspreet                                                                                                                                                                                     
+
+7 rows selected.
+
+SQL> select ename from EMP;
+
+ENAME                                                                                                                                                                                                   
+------------------------------                                                                                                                                                                          
+Deepali                                                                                                                                                                                                 
+Shreya                                                                                                                                                                                                  
+Saina                                                                                                                                                                                                   
+Sanjana                                                                                                                                                                                                 
+Tanisha                                                                                                                                                                                                 
+Mahi                                                                                                                                                                                                    
+Jaspreet                                                                                                                                                                                                
+
+7 rows selected.
+
+SQL> select current time stamp from dual;
+select current time stamp from dual
+       *
+ERROR at line 1:
+ORA-00936: missing expression 
+
+
+SQL> select CURRENT_TIMESTAMP FROM DUAL;
+
+CURRENT_TIMESTAMP                                                                                                                                                                                       
+---------------------------------------------------------------------------                                                                                                                             
+17-DEC-24 03.01.06.022000 PM +05:30                                                                                                                                                                     
+
+SQL> CREATE TABLE EMPLOYEE(EMPNO(4),ENAME VARCHAR(30), JOB VARCHAR(20), MGR NUMBER(4), HIREDATE DATE, SAL NUMBER(5), COMM NUMBER(5), DEPTNO NUMBER(3));
+CREATE TABLE EMPLOYEE(EMPNO(4),ENAME VARCHAR(30), JOB VARCHAR(20), MGR NUMBER(4), HIREDATE DATE, SAL NUMBER(5), COMM NUMBER(5), DEPTNO NUMBER(3))
+                           *
+ERROR at line 1:
+ORA-00902: invalid datatype 
+
+
+SQL> CREATE TABLE EMPLOYEE(EMPNO NUMBER(4), ENAME VARCHAR(30), JOB VARCHAR(20), MGR NUMBER(4), HIREDATE DATE, SAL NUMBER(5), COMM NUMBER(5), DEPTNO NUMBER(3));
+
+Table created.
+
+SQL> INSERT INTO EMPLOYEE VALUES(&EMPNO, '&ENAME', '&JOB','&MGR', '&HIREDATE', &SAL, &COMM, &DEPTNO);
+Enter value for empno: 7369
+Enter value for ename: SMITH
+Enter value for job: CLERK
+Enter value for mgr: 7902
+Enter value for hiredate: 17-DEC-80
+Enter value for sal: 800
+Enter value for comm: NULL
+Enter value for deptno: 20
+old   1: INSERT INTO EMPLOYEE VALUES(&EMPNO, '&ENAME', '&JOB','&MGR', '&HIREDATE', &SAL, &COMM, &DEPTNO)
+new   1: INSERT INTO EMPLOYEE VALUES(7369, 'SMITH', 'CLERK','7902', '17-DEC-80', 800, NULL, 20)
+
+1 row created.
+
+SQL> /
+Enter value for empno: 7499
+Enter value for ename: ALLEN
+Enter value for job: SALESMAN
+Enter value for mgr: 7698
+Enter value for hiredate: 20-FEB-81
+Enter value for sal: 300
+Enter value for comm: 30
+Enter value for deptno: 30
+old   1: INSERT INTO EMPLOYEE VALUES(&EMPNO, '&ENAME', '&JOB','&MGR', '&HIREDATE', &SAL, &COMM, &DEPTNO)
+new   1: INSERT INTO EMPLOYEE VALUES(7499, 'ALLEN', 'SALESMAN','7698', '20-FEB-81', 300, 30, 30)
+
+1 row created.
+
+SQL> /
+Enter value for empno: 7521
+Enter value for ename: WARD
+Enter value for job: SALESMAN
+Enter value for mgr: 7698
+Enter value for hiredate: 22-FEB-81
+Enter value for sal: 1250
+Enter value for comm: 500
+Enter value for deptno: 30
+old   1: INSERT INTO EMPLOYEE VALUES(&EMPNO, '&ENAME', '&JOB','&MGR', '&HIREDATE', &SAL, &COMM, &DEPTNO)
+new   1: INSERT INTO EMPLOYEE VALUES(7521, 'WARD', 'SALESMAN','7698', '22-FEB-81', 1250, 500, 30)
+
+1 row created.
+
+SQL> /
+Enter value for empno: 7566
+Enter value for ename: JONES
+Enter value for job: MANAGER
+Enter value for mgr: 7839
+Enter value for hiredate: 01-APR-81
+Enter value for sal: 2975
+Enter value for comm: NULL
+Enter value for deptno: 20
+old   1: INSERT INTO EMPLOYEE VALUES(&EMPNO, '&ENAME', '&JOB','&MGR', '&HIREDATE', &SAL, &COMM, &DEPTNO)
+new   1: INSERT INTO EMPLOYEE VALUES(7566, 'JONES', 'MANAGER','7839', '01-APR-81', 2975, NULL, 20)
+
+1 row created.
+
+SQL> /
+Enter value for empno: 7654
+Enter value for ename: MARTIN
+Enter value for job: SALESMAN
+Enter value for mgr: 7698
+Enter value for hiredate: 28-SEPT-81
+Enter value for sal: 1250
+Enter value for comm: 1400
+Enter value for deptno: 30
+old   1: INSERT INTO EMPLOYEE VALUES(&EMPNO, '&ENAME', '&JOB','&MGR', '&HIREDATE', &SAL, &COMM, &DEPTNO)
+new   1: INSERT INTO EMPLOYEE VALUES(7654, 'MARTIN', 'SALESMAN','7698', '28-SEPT-81', 1250, 1400, 30)
+INSERT INTO EMPLOYEE VALUES(7654, 'MARTIN', 'SALESMAN','7698', '28-SEPT-81', 1250, 1400, 30)
+                                                               *
+ERROR at line 1:
+ORA-01841: (full) year must be between -4713 and +9999, and not be 0 
+
+
+SQL> /
+Enter value for empno: 7654
+Enter value for ename: MARTIN
+Enter value for job: SALESMAN
+Enter value for mgr: 7698
+Enter value for hiredate: 28-SEPT-81
+Enter value for sal: 1250
+Enter value for comm: 1400
+Enter value for deptno: 30
+old   1: INSERT INTO EMPLOYEE VALUES(&EMPNO, '&ENAME', '&JOB','&MGR', '&HIREDATE', &SAL, &COMM, &DEPTNO)
+new   1: INSERT INTO EMPLOYEE VALUES(7654, 'MARTIN', 'SALESMAN','7698', '28-SEPT-81', 1250, 1400, 30)
+INSERT INTO EMPLOYEE VALUES(7654, 'MARTIN', 'SALESMAN','7698', '28-SEPT-81', 1250, 1400, 30)
+                                                               *
+ERROR at line 1:
+ORA-01841: (full) year must be between -4713 and +9999, and not be 0 
+
+
+SQL> /
+Enter value for empno: 7654
+Enter value for ename: MARTIN
+Enter value for job: SALESMAN
+Enter value for mgr: 7698
+Enter value for hiredate: 28-SEP-81
+Enter value for sal: 1400
+Enter value for comm: 1250
+Enter value for deptno: 30
+old   1: INSERT INTO EMPLOYEE VALUES(&EMPNO, '&ENAME', '&JOB','&MGR', '&HIREDATE', &SAL, &COMM, &DEPTNO)
+new   1: INSERT INTO EMPLOYEE VALUES(7654, 'MARTIN', 'SALESMAN','7698', '28-SEP-81', 1400, 1250, 30)
+
+1 row created.
+
+SQL> /
+Enter value for empno: 7698
+Enter value for ename: BLAKE
+Enter value for job: MANAGER
+Enter value for mgr: 7839
+Enter value for hiredate: 01-MAY-81
+Enter value for sal: 2850
+Enter value for comm: NULL
+Enter value for deptno: 30
+old   1: INSERT INTO EMPLOYEE VALUES(&EMPNO, '&ENAME', '&JOB','&MGR', '&HIREDATE', &SAL, &COMM, &DEPTNO)
+new   1: INSERT INTO EMPLOYEE VALUES(7698, 'BLAKE', 'MANAGER','7839', '01-MAY-81', 2850, NULL, 30)
+
+1 row created.
+
+SQL> /
+Enter value for empno: 7782
+Enter value for ename: CLARK
+Enter value for job: MANAGER
+Enter value for mgr: 7839
+Enter value for hiredate: 09-JUN-81
+Enter value for sal: 2450
+Enter value for comm: NULL
+Enter value for deptno: 10
+old   1: INSERT INTO EMPLOYEE VALUES(&EMPNO, '&ENAME', '&JOB','&MGR', '&HIREDATE', &SAL, &COMM, &DEPTNO)
+new   1: INSERT INTO EMPLOYEE VALUES(7782, 'CLARK', 'MANAGER','7839', '09-JUN-81', 2450, NULL, 10)
+
+1 row created.
+
+SQL> /
+Enter value for empno: 7788
+Enter value for ename: SCOTT
+Enter value for job: ANALYST
+Enter value for mgr: 7566
+Enter value for hiredate: 09-NOV-81
+Enter value for sal: 3000
+Enter value for comm: NULL
+Enter value for deptno: 20
+old   1: INSERT INTO EMPLOYEE VALUES(&EMPNO, '&ENAME', '&JOB','&MGR', '&HIREDATE', &SAL, &COMM, &DEPTNO)
+new   1: INSERT INTO EMPLOYEE VALUES(7788, 'SCOTT', 'ANALYST','7566', '09-NOV-81', 3000, NULL, 20)
+
+1 row created.
+
+SQL> /
+Enter value for empno: 7839
+Enter value for ename: KING
+Enter value for job: PRESIDENT
+Enter value for mgr: NULL
+Enter value for hiredate: 17-NOV-81
+Enter value for sal: 5000
+Enter value for comm: NULL
+Enter value for deptno: 10
+old   1: INSERT INTO EMPLOYEE VALUES(&EMPNO, '&ENAME', '&JOB','&MGR', '&HIREDATE', &SAL, &COMM, &DEPTNO)
+new   1: INSERT INTO EMPLOYEE VALUES(7839, 'KING', 'PRESIDENT','NULL', '17-NOV-81', 5000, NULL, 10)
+INSERT INTO EMPLOYEE VALUES(7839, 'KING', 'PRESIDENT','NULL', '17-NOV-81', 5000, NULL, 10)
+                                                      *
+ERROR at line 1:
+ORA-01722: invalid number 
+
+
+SQL> /
+Enter value for empno: 7844
+Enter value for ename: TURNER
+Enter value for job: SALESMAN
+Enter value for mgr: 7698
+Enter value for hiredate: 08-SEPT-81
+Enter value for sal: 1500
+Enter value for comm: 0
+Enter value for deptno: 30
+old   1: INSERT INTO EMPLOYEE VALUES(&EMPNO, '&ENAME', '&JOB','&MGR', '&HIREDATE', &SAL, &COMM, &DEPTNO)
+new   1: INSERT INTO EMPLOYEE VALUES(7844, 'TURNER', 'SALESMAN','7698', '08-SEPT-81', 1500, 0, 30)
+INSERT INTO EMPLOYEE VALUES(7844, 'TURNER', 'SALESMAN','7698', '08-SEPT-81', 1500, 0, 30)
+                                                               *
+ERROR at line 1:
+ORA-01841: (full) year must be between -4713 and +9999, and not be 0 
+
+
+SQL> /
+Enter value for empno: 7839
+Enter value for ename: KING
+Enter value for job: PRESIDENT
+Enter value for mgr: NULL
+Enter value for hiredate: 17-NOV-81
+Enter value for sal: 5000
+Enter value for comm: NULL
+Enter value for deptno: 10
+old   1: INSERT INTO EMPLOYEE VALUES(&EMPNO, '&ENAME', '&JOB','&MGR', '&HIREDATE', &SAL, &COMM, &DEPTNO)
+new   1: INSERT INTO EMPLOYEE VALUES(7839, 'KING', 'PRESIDENT','NULL', '17-NOV-81', 5000, NULL, 10)
+INSERT INTO EMPLOYEE VALUES(7839, 'KING', 'PRESIDENT','NULL', '17-NOV-81', 5000, NULL, 10)
+                                                      *
+ERROR at line 1:
+ORA-01722: invalid number 
+
+
+SQL> SELECT * FROM EMPLOYEE
+  2  SELECT * FROM EMPLOYEE;
+SELECT * FROM EMPLOYEE
+*
+ERROR at line 2:
+ORA-00933: SQL command not properly ended 
+
+
+SQL> SELECT * FROM EMPLOYEE;
+
+     EMPNO ENAME                          JOB                         MGR HIREDATE         SAL       COMM     DEPTNO                                                                                    
+---------- ------------------------------ -------------------- ---------- --------- ---------- ---------- ----------                                                                                    
+      7369 SMITH                          CLERK                      7902 17-DEC-80        800                    20                                                                                    
+      7499 ALLEN                          SALESMAN                   7698 20-FEB-81        300         30         30                                                                                    
+      7521 WARD                           SALESMAN                   7698 22-FEB-81       1250        500         30                                                                                    
+      7566 JONES                          MANAGER                    7839 01-APR-81       2975                    20                                                                                    
+      7654 MARTIN                         SALESMAN                   7698 28-SEP-81       1400       1250         30                                                                                    
+      7698 BLAKE                          MANAGER                    7839 01-MAY-81       2850                    30                                                                                    
+      7782 CLARK                          MANAGER                    7839 09-JUN-81       2450                    10                                                                                    
+      7788 SCOTT                          ANALYST                    7566 09-NOV-81       3000                    20                                                                                    
+
+8 rows selected.
+
+SQL> /
+
+     EMPNO ENAME                          JOB                         MGR HIREDATE         SAL       COMM     DEPTNO                                                                                    
+---------- ------------------------------ -------------------- ---------- --------- ---------- ---------- ----------                                                                                    
+      7369 SMITH                          CLERK                      7902 17-DEC-80        800                    20                                                                                    
+      7499 ALLEN                          SALESMAN                   7698 20-FEB-81        300         30         30                                                                                    
+      7521 WARD                           SALESMAN                   7698 22-FEB-81       1250        500         30                                                                                    
+      7566 JONES                          MANAGER                    7839 01-APR-81       2975                    20                                                                                    
+      7654 MARTIN                         SALESMAN                   7698 28-SEP-81       1400       1250         30                                                                                    
+      7698 BLAKE                          MANAGER                    7839 01-MAY-81       2850                    30                                                                                    
+      7782 CLARK                          MANAGER                    7839 09-JUN-81       2450                    10                                                                                    
+      7788 SCOTT                          ANALYST                    7566 09-NOV-81       3000                    20                                                                                    
+
+8 rows selected.
+
+SQL> INSERT INTO EMPLOYEE VALUES(&EMPNO, '&ENAME', '&JOB', '&MGR', '&HIREDATE', &SAL, &COMM, &DEPTNO);
+Enter value for empno: 7839
+Enter value for ename: KING
+Enter value for job: PRESIDENT
+Enter value for mgr: 0000
+Enter value for hiredate: 17-NOV-81
+Enter value for sal: 5000
+Enter value for comm: NULL
+Enter value for deptno: 10
+old   1: INSERT INTO EMPLOYEE VALUES(&EMPNO, '&ENAME', '&JOB', '&MGR', '&HIREDATE', &SAL, &COMM, &DEPTNO)
+new   1: INSERT INTO EMPLOYEE VALUES(7839, 'KING', 'PRESIDENT', '0000', '17-NOV-81', 5000, NULL, 10)
+
+1 row created.
+
+SQL> /
+Enter value for empno: 7844
+Enter value for ename: TURNER
+Enter value for job: SALESMAN
+Enter value for mgr: 7698
+Enter value for hiredate: 08-SEP-81
+Enter value for sal: 1500
+Enter value for comm: 0
+Enter value for deptno: 30
+old   1: INSERT INTO EMPLOYEE VALUES(&EMPNO, '&ENAME', '&JOB', '&MGR', '&HIREDATE', &SAL, &COMM, &DEPTNO)
+new   1: INSERT INTO EMPLOYEE VALUES(7844, 'TURNER', 'SALESMAN', '7698', '08-SEP-81', 1500, 0, 30)
+
+1 row created.
+
+SQL> /
+Enter value for empno: 7876
+Enter value for ename: ADAMS
+Enter value for job: CLERK
+Enter value for mgr: 7788
+Enter value for hiredate: 23-SEP-81
+Enter value for sal: 1100
+Enter value for comm: NULL
+Enter value for deptno: 20
+old   1: INSERT INTO EMPLOYEE VALUES(&EMPNO, '&ENAME', '&JOB', '&MGR', '&HIREDATE', &SAL, &COMM, &DEPTNO)
+new   1: INSERT INTO EMPLOYEE VALUES(7876, 'ADAMS', 'CLERK', '7788', '23-SEP-81', 1100, NULL, 20)
+
+1 row created.
+
+SQL> /
+Enter value for empno: 7900
+Enter value for ename: JAMES
+Enter value for job: CLERK
+Enter value for mgr: 7699
+Enter value for hiredate: 03-DEC-81
+Enter value for sal: 950
+Enter value for comm: NULL
+Enter value for deptno: 30
+old   1: INSERT INTO EMPLOYEE VALUES(&EMPNO, '&ENAME', '&JOB', '&MGR', '&HIREDATE', &SAL, &COMM, &DEPTNO)
+new   1: INSERT INTO EMPLOYEE VALUES(7900, 'JAMES', 'CLERK', '7699', '03-DEC-81', 950, NULL, 30)
+
+1 row created.
+
+SQL> /
+Enter value for empno: 7902
+Enter value for ename: FORD
+Enter value for job: ANALYST
+Enter value for mgr: 7566
+Enter value for hiredate: 03-DEC-81
+Enter value for sal: 3000
+Enter value for comm: NULL
+Enter value for deptno: 20
+old   1: INSERT INTO EMPLOYEE VALUES(&EMPNO, '&ENAME', '&JOB', '&MGR', '&HIREDATE', &SAL, &COMM, &DEPTNO)
+new   1: INSERT INTO EMPLOYEE VALUES(7902, 'FORD', 'ANALYST', '7566', '03-DEC-81', 3000, NULL, 20)
+
+1 row created.
+
+SQL> /
+Enter value for empno: 7934
+Enter value for ename: MILLER
+Enter value for job: CLERK
+Enter value for mgr: 7782
+Enter value for hiredate: 23-JAN-82
+Enter value for sal: 1300
+Enter value for comm: NULL
+Enter value for deptno: 10
+old   1: INSERT INTO EMPLOYEE VALUES(&EMPNO, '&ENAME', '&JOB', '&MGR', '&HIREDATE', &SAL, &COMM, &DEPTNO)
+new   1: INSERT INTO EMPLOYEE VALUES(7934, 'MILLER', 'CLERK', '7782', '23-JAN-82', 1300, NULL, 10)
+
+1 row created.
+
+SQL> SELECT * FROM EMPLOYEE;
+
+     EMPNO ENAME                          JOB                         MGR HIREDATE         SAL       COMM     DEPTNO                                                                                    
+---------- ------------------------------ -------------------- ---------- --------- ---------- ---------- ----------                                                                                    
+      7369 SMITH                          CLERK                      7902 17-DEC-80        800                    20                                                                                    
+      7499 ALLEN                          SALESMAN                   7698 20-FEB-81        300         30         30                                                                                    
+      7521 WARD                           SALESMAN                   7698 22-FEB-81       1250        500         30                                                                                    
+      7566 JONES                          MANAGER                    7839 01-APR-81       2975                    20                                                                                    
+      7654 MARTIN                         SALESMAN                   7698 28-SEP-81       1400       1250         30                                                                                    
+      7698 BLAKE                          MANAGER                    7839 01-MAY-81       2850                    30                                                                                    
+      7782 CLARK                          MANAGER                    7839 09-JUN-81       2450                    10                                                                                    
+      7788 SCOTT                          ANALYST                    7566 09-NOV-81       3000                    20                                                                                    
+      7839 KING                           PRESIDENT                     0 17-NOV-81       5000                    10                                                                                    
+      7844 TURNER                         SALESMAN                   7698 08-SEP-81       1500          0         30                                                                                    
+      7876 ADAMS                          CLERK                      7788 23-SEP-81       1100                    20                                                                                    
+      7900 JAMES                          CLERK                      7699 03-DEC-81        950                    30                                                                                    
+      7902 FORD                           ANALYST                    7566 03-DEC-81       3000                    20                                                                                    
+      7934 MILLER                         CLERK                      7782 23-JAN-82       1300                    10                                                                                    
+
+14 rows selected.
+
+SQL> SELECT CURRENT_TIMESTAMP FROM DUAL;
+
+CURRENT_TIMESTAMP                                                                                                                                                                                       
+---------------------------------------------------------------------------                                                                                                                             
+17-DEC-24 03.30.18.296000 PM +05:30                                                                                                                                                                     
+
+SQL> COMMIT;
+
+Commit complete.
+
+SQL> spool off;

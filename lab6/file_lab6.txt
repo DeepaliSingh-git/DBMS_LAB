@@ -1,0 +1,433 @@
+SQL> show user;
+USER is "DEEPALI587"
+SQL> CREATE TABLE Employees (
+  2      EmployeeID INT PRIMARY KEY,
+  3      Name VARCHAR(50),
+  4      JobTitle VARCHAR(50),
+  5      DepartmentID INT,
+  6      Salary INT
+  7  );
+
+Table created.
+
+SQL> INSERT INTO Employees
+  2  VALUES
+  3  (1, 'Alice', 'Software Engineer', 201, 70000);
+
+1 row created.
+
+SQL> INSERT INTO Employees
+  2  
+SQL> VALUES
+SP2-0042: unknown command "VALUES" - rest of line ignored.
+SQL> INSERT INTO Employees
+  2  VALUES
+  3  (2, 'Bob', 'Data Scientist', 202, 75000);
+
+1 row created.
+
+SQL> INSERT INTO Employees
+  2  VALUES
+  3  (3, 'Charlie', 'Engineering Manager', 201, 95000);
+
+1 row created.
+
+SQL> INSERT INTO Employees
+  2  VALUES
+  3  (4, 'David', 'System Analyst', 203, 72000);
+
+1 row created.
+
+SQL> INSERT INTO Employees
+  2  VALUES
+  3  (5, 'Eve', 'Cybersecurity Analyst', 204, 69000);
+
+1 row created.
+
+SQL> INSERT INTO Employees
+  2  VALUES
+  3  (6, 'Frank', 'AI Engineer', 202, 80000);
+
+1 row created.
+
+SQL> INSERT INTO Employees
+  2  VALUES
+  3  (7, 'Grace', 'Cloud Engineer', 201, 73000);
+
+1 row created.
+
+SQL> INSERT INTO Employees
+  2  VALUES
+  3  (8, 'Hank', 'DevOps Engineer', 205, 77000);
+
+1 row created.
+
+SQL> INSERT INTO Employees
+  2  VALUES
+  3  (9, 'Ivy', 'Network Engineer', NULL, 68000);
+
+1 row created.
+
+SQL> INSERT INTO Employees
+  2  (9, 'Ivy', 'Network Engineer', NULL, 68000);
+(9, 'Ivy', 'Network Engineer', NULL, 68000)
+ *
+ERROR at line 2:
+ORA-00928: missing SELECT keyword 
+
+
+SQL> INSERT INTO Employees
+  2  VALUES
+  3  (10, 'Jake', 'Embedded Systems Engineer', 203, 71000);
+
+1 row created.
+
+SQL> select * from employees;
+
+EMPLOYEEID NAME                                                                 
+---------- --------------------------------------------------                   
+JOBTITLE                                           DEPARTMENTID     SALARY      
+-------------------------------------------------- ------------ ----------      
+         1 Alice                                                                
+Software Engineer                                           201      70000      
+                                                                                
+         2 Bob                                                                  
+Data Scientist                                              202      75000      
+                                                                                
+         3 Charlie                                                              
+Engineering Manager                                         201      95000      
+                                                                                
+
+EMPLOYEEID NAME                                                                 
+---------- --------------------------------------------------                   
+JOBTITLE                                           DEPARTMENTID     SALARY      
+-------------------------------------------------- ------------ ----------      
+         4 David                                                                
+System Analyst                                              203      72000      
+                                                                                
+         5 Eve                                                                  
+Cybersecurity Analyst                                       204      69000      
+                                                                                
+         6 Frank                                                                
+AI Engineer                                                 202      80000      
+                                                                                
+
+EMPLOYEEID NAME                                                                 
+---------- --------------------------------------------------                   
+JOBTITLE                                           DEPARTMENTID     SALARY      
+-------------------------------------------------- ------------ ----------      
+         7 Grace                                                                
+Cloud Engineer                                              201      73000      
+                                                                                
+         8 Hank                                                                 
+DevOps Engineer                                             205      77000      
+                                                                                
+         9 Ivy                                                                  
+Network Engineer                                                     68000      
+                                                                                
+
+EMPLOYEEID NAME                                                                 
+---------- --------------------------------------------------                   
+JOBTITLE                                           DEPARTMENTID     SALARY      
+-------------------------------------------------- ------------ ----------      
+        10 Jake                                                                 
+Embedded Systems Engineer                                   203      71000      
+                                                                                
+
+10 rows selected.
+
+SQL> set linsize=20;
+SP2-0158: unknown SET option "linsize=20"
+SQL> SET LINESIZE 200;
+SQL> SET PAGESIZE 50;
+SQL> select * from employees;
+
+EMPLOYEEID NAME                                               JOBTITLE                                           DEPARTMENTID     SALARY                                                                
+---------- -------------------------------------------------- -------------------------------------------------- ------------ ----------                                                                
+         1 Alice                                              Software Engineer                                           201      70000                                                                
+         2 Bob                                                Data Scientist                                              202      75000                                                                
+         3 Charlie                                            Engineering Manager                                         201      95000                                                                
+         4 David                                              System Analyst                                              203      72000                                                                
+         5 Eve                                                Cybersecurity Analyst                                       204      69000                                                                
+         6 Frank                                              AI Engineer                                                 202      80000                                                                
+         7 Grace                                              Cloud Engineer                                              201      73000                                                                
+         8 Hank                                               DevOps Engineer                                             205      77000                                                                
+         9 Ivy                                                Network Engineer                                                     68000                                                                
+        10 Jake                                               Embedded Systems Engineer                                   203      71000                                                                
+
+10 rows selected.
+
+SQL> CREATE TABLE Departments (
+  2      DepartmentID INT PRIMARY KEY,
+  3      DepartmentName VARCHAR(50)
+  4  );
+
+Table created.
+
+SQL> 
+SQL> INSERT INTO Departments
+  2  VALUES
+  3  (201, 'Software Engineering');
+
+1 row created.
+
+SQL> INSERT INTO Departments
+  2  VALUES
+  3  (202, 'Data Engineering');
+
+1 row created.
+
+SQL> INSERT INTO Departments
+  2  VALUES
+  3  (203, 'Electrical Engineering');
+
+1 row created.
+
+SQL> INSERT INTO Departments
+  2  VALUES
+  3  (204, 'Cybersecurity');
+
+1 row created.
+
+SQL> INSERT INTO Departments
+  2  VALUES
+  3  (205, 'Cloud Computing');
+
+1 row created.
+
+SQL> SET LINESIZE 200;
+SQL> SET PAGESIZE 50;
+SQL> select * from Departments;
+
+DEPARTMENTID DEPARTMENTNAME                                                                                                                                                                             
+------------ --------------------------------------------------                                                                                                                                         
+         201 Software Engineering                                                                                                                                                                       
+         202 Data Engineering                                                                                                                                                                           
+         203 Electrical Engineering                                                                                                                                                                     
+         204 Cybersecurity                                                                                                                                                                              
+         205 Cloud Computing                                                                                                                                                                            
+
+SQL> --question 1
+SQL> SELECT E.Name, E.JobTitle, D.DepartmentName, E.Salary
+  2  FROM Employees E
+  3  INNER JOIN Departments D ON E.DepartmentID = D.DepartmentID;
+
+NAME                                               JOBTITLE                                           DEPARTMENTNAME                                         SALARY                                     
+-------------------------------------------------- -------------------------------------------------- -------------------------------------------------- ----------                                     
+Alice                                              Software Engineer                                  Software Engineering                                    70000                                     
+Bob                                                Data Scientist                                     Data Engineering                                        75000                                     
+Charlie                                            Engineering Manager                                Software Engineering                                    95000                                     
+David                                              System Analyst                                     Electrical Engineering                                  72000                                     
+Eve                                                Cybersecurity Analyst                              Cybersecurity                                           69000                                     
+Frank                                              AI Engineer                                        Data Engineering                                        80000                                     
+Grace                                              Cloud Engineer                                     Software Engineering                                    73000                                     
+Hank                                               DevOps Engineer                                    Cloud Computing                                         77000                                     
+Jake                                               Embedded Systems Engineer                          Electrical Engineering                                  71000                                     
+
+9 rows selected.
+
+SQL> --question 2
+SQL> SELECT E.Name, E.JobTitle, D.DepartmentName, E.Salary
+  2  FROM Employees E
+  3  LEFT JOIN Departments D ON E.DepartmentID = D.DepartmentID;
+
+NAME                                               JOBTITLE                                           DEPARTMENTNAME                                         SALARY                                     
+-------------------------------------------------- -------------------------------------------------- -------------------------------------------------- ----------                                     
+Grace                                              Cloud Engineer                                     Software Engineering                                    73000                                     
+Charlie                                            Engineering Manager                                Software Engineering                                    95000                                     
+Alice                                              Software Engineer                                  Software Engineering                                    70000                                     
+Frank                                              AI Engineer                                        Data Engineering                                        80000                                     
+Bob                                                Data Scientist                                     Data Engineering                                        75000                                     
+Jake                                               Embedded Systems Engineer                          Electrical Engineering                                  71000                                     
+David                                              System Analyst                                     Electrical Engineering                                  72000                                     
+Eve                                                Cybersecurity Analyst                              Cybersecurity                                           69000                                     
+Hank                                               DevOps Engineer                                    Cloud Computing                                         77000                                     
+Ivy                                                Network Engineer                                                                                           68000                                     
+
+10 rows selected.
+
+SQL> --question 3
+SQL> SELECT E.Name, E.JobTitle, D.DepartmentName, E.Salary
+  2  FROM Employees E
+  3  LEFT JOIN Departments D ON E.DepartmentID = D.DepartmentID;
+
+NAME                                               JOBTITLE                                           DEPARTMENTNAME                                         SALARY                                     
+-------------------------------------------------- -------------------------------------------------- -------------------------------------------------- ----------                                     
+Grace                                              Cloud Engineer                                     Software Engineering                                    73000                                     
+Charlie                                            Engineering Manager                                Software Engineering                                    95000                                     
+Alice                                              Software Engineer                                  Software Engineering                                    70000                                     
+Frank                                              AI Engineer                                        Data Engineering                                        80000                                     
+Bob                                                Data Scientist                                     Data Engineering                                        75000                                     
+Jake                                               Embedded Systems Engineer                          Electrical Engineering                                  71000                                     
+David                                              System Analyst                                     Electrical Engineering                                  72000                                     
+Eve                                                Cybersecurity Analyst                              Cybersecurity                                           69000                                     
+Hank                                               DevOps Engineer                                    Cloud Computing                                         77000                                     
+Ivy                                                Network Engineer                                                                                           68000                                     
+
+10 rows selected.
+
+SQL> --question 4
+SQL> SELECT E.Name, E.JobTitle, D.DepartmentName, E.Salary
+  2  FROM Employees E
+  3  FULL OUTER JOIN Departments D ON E.DepartmentID = D.DepartmentID;
+
+NAME                                               JOBTITLE                                           DEPARTMENTNAME                                         SALARY                                     
+-------------------------------------------------- -------------------------------------------------- -------------------------------------------------- ----------                                     
+Alice                                              Software Engineer                                  Software Engineering                                    70000                                     
+Bob                                                Data Scientist                                     Data Engineering                                        75000                                     
+Charlie                                            Engineering Manager                                Software Engineering                                    95000                                     
+David                                              System Analyst                                     Electrical Engineering                                  72000                                     
+Eve                                                Cybersecurity Analyst                              Cybersecurity                                           69000                                     
+Frank                                              AI Engineer                                        Data Engineering                                        80000                                     
+Grace                                              Cloud Engineer                                     Software Engineering                                    73000                                     
+Hank                                               DevOps Engineer                                    Cloud Computing                                         77000                                     
+Ivy                                                Network Engineer                                                                                           68000                                     
+Jake                                               Embedded Systems Engineer                          Electrical Engineering                                  71000                                     
+
+10 rows selected.
+
+SQL> --question 5
+SQL> SELECT E1.Name AS Employee, E2.Name AS Manager
+  2  FROM Employees E1
+  3  JOIN Employees E2 ON E1.DepartmentID = E2.DepartmentID AND E1.Salary < E2.Salary;
+
+EMPLOYEE                                           MANAGER                                                                                                                                              
+-------------------------------------------------- --------------------------------------------------                                                                                                   
+Grace                                              Charlie                                                                                                                                              
+Alice                                              Charlie                                                                                                                                              
+Jake                                               David                                                                                                                                                
+Bob                                                Frank                                                                                                                                                
+Alice                                              Grace                                                                                                                                                
+
+SQL> --question 6
+SQL> SELECT DepartmentID, MAX(Salary) AS HighestSalary
+  2  FROM Employees
+  3  GROUP BY DepartmentID;
+
+DEPARTMENTID HIGHESTSALARY                                                                                                                                                                              
+------------ -------------                                                                                                                                                                              
+                     68000                                                                                                                                                                              
+         205         77000                                                                                                                                                                              
+         201         95000                                                                                                                                                                              
+         202         80000                                                                                                                                                                              
+         203         72000                                                                                                                                                                              
+         204         69000                                                                                                                                                                              
+
+6 rows selected.
+
+SQL> --question 7
+SQL> SELECT D.DepartmentName
+  2  FROM Departments D
+  3  LEFT JOIN Employees E ON D.DepartmentID = E.DepartmentID
+  4  WHERE E.EmployeeID IS NULL;
+
+no rows selected
+
+SQL> --question 8
+SQL> SELECT E1.Name AS Employee, E1.Salary AS EmployeeSalary, E2.Name AS Manager, E2.Salary AS ManagerSalary
+  2  FROM Employees E1
+  3  JOIN Employees E2 ON E1.DepartmentID = E2.DepartmentID AND E1.Salary > E2.Salary;
+
+EMPLOYEE                                           EMPLOYEESALARY MANAGER                                            MANAGERSALARY                                                                      
+-------------------------------------------------- -------------- -------------------------------------------------- -------------                                                                      
+Grace                                                       73000 Alice                                                      70000                                                                      
+Charlie                                                     95000 Alice                                                      70000                                                                      
+Frank                                                       80000 Bob                                                        75000                                                                      
+Charlie                                                     95000 Grace                                                      73000                                                                      
+David                                                       72000 Jake                                                       71000                                                                      
+
+SQL> --question 9
+SQL> SELECT E.Name, E.Salary, E.DepartmentID
+  2  FROM Employees E
+  3  WHERE E.Salary > (
+  4      SELECT AVG(Salary) FROM Employees WHERE DepartmentID = E.DepartmentID
+  5  );
+
+NAME                                                   SALARY DEPARTMENTID                                                                                                                              
+-------------------------------------------------- ---------- ------------                                                                                                                              
+Charlie                                                 95000          201                                                                                                                              
+David                                                   72000          203                                                                                                                              
+Frank                                                   80000          202                                                                                                                              
+
+SQL> --question 10
+SQL> SELECT Name, DepartmentID, Salary,
+  2         RANK() OVER (PARTITION BY DepartmentID ORDER BY Salary DESC) AS SalaryRank
+  3  FROM Employees;
+
+NAME                                               DEPARTMENTID     SALARY SALARYRANK                                                                                                                   
+-------------------------------------------------- ------------ ---------- ----------                                                                                                                   
+Charlie                                                     201      95000          1                                                                                                                   
+Grace                                                       201      73000          2                                                                                                                   
+Alice                                                       201      70000          3                                                                                                                   
+Frank                                                       202      80000          1                                                                                                                   
+Bob                                                         202      75000          2                                                                                                                   
+David                                                       203      72000          1                                                                                                                   
+Jake                                                        203      71000          2                                                                                                                   
+Eve                                                         204      69000          1                                                                                                                   
+Hank                                                        205      77000          1                                                                                                                   
+Ivy                                                                  68000          1                                                                                                                   
+
+10 rows selected.
+
+SQL> --question 11
+SQL> SELECT DepartmentID, SUM(Salary) AS TotalSalaryExpense
+  2  FROM Employees
+  3  GROUP BY DepartmentID;
+
+DEPARTMENTID TOTALSALARYEXPENSE                                                                                                                                                                         
+------------ ------------------                                                                                                                                                                         
+                          68000                                                                                                                                                                         
+         205              77000                                                                                                                                                                         
+         201             238000                                                                                                                                                                         
+         202             155000                                                                                                                                                                         
+         203             143000                                                                                                                                                                         
+         204              69000                                                                                                                                                                         
+
+6 rows selected.
+
+SQL> --question 12
+SQL> SELECT DepartmentID
+  2  FROM Employees
+  3  GROUP BY DepartmentID
+  4  HAVING AVG(Salary) > 70000;
+
+DEPARTMENTID                                                                                                                                                                                            
+------------                                                                                                                                                                                            
+         205                                                                                                                                                                                            
+         201                                                                                                                                                                                            
+         202                                                                                                                                                                                            
+         203                                                                                                                                                                                            
+
+SQL> --question 13
+SQL> SELECT Name, Salary
+  2  FROM Employees
+  3  WHERE Salary > (SELECT AVG(Salary) FROM Employees);
+
+NAME                                                   SALARY                                                                                                                                           
+-------------------------------------------------- ----------                                                                                                                                           
+Charlie                                                 95000                                                                                                                                           
+Frank                                                   80000                                                                                                                                           
+Hank                                                    77000                                                                                                                                           
+
+SQL> --question 14
+SQL> SELECT DepartmentName
+  2  FROM Departments
+  3  WHERE DepartmentID NOT IN (SELECT DISTINCT DepartmentID FROM Employees);
+
+no rows selected
+
+SQL> --question 15
+SQL> SELECT DepartmentID
+  2  FROM Employees
+  3  GROUP BY DepartmentID
+  4  HAVING COUNT(EmployeeID) > 3;
+
+no rows selected
+
+SQL> show user;
+USER is "DEEPALI587"
+SQL> commit;
+
+Commit complete.
+
+SQL> spool off;

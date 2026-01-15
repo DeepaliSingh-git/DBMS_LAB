@@ -1,0 +1,244 @@
+SQL> show user;
+USER is "DEEPALI587"
+SQL> begin
+  2  dbms_output.put_line('hello');
+  3  end;
+  4  /
+
+PL/SQL procedure successfully completed.
+
+SQL> set serveroutput on;
+SQL> ed
+Wrote file afiedt.buf
+
+  1  begin
+  2  dbms_output.put_line('hello');
+  3* end;
+SQL> /
+hello                                                                           
+
+PL/SQL procedure successfully completed.
+
+SQL> begin
+  2  dbms_output.put_line('DEEPALI');
+  3  dbms_output.put_line('23051587');
+  4  dbms_output.put_line('CSE-10');
+  5  end;
+  6  /
+DEEPALI                                                                         
+23051587                                                                        
+CSE-10                                                                          
+
+PL/SQL procedure successfully completed.
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  declare
+  2  a number:=2;
+  3  b number:=5;
+  4  c number;
+  5  begin
+  6  c:=a+b;
+  7  dbms_output.put_line('the sum of a and b:'||c);
+  8* end;
+SQL> /
+the sum of a and b:7                                                            
+
+PL/SQL procedure successfully completed.
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  declare
+  2  a number:=&a;
+  3  b number:=&b;
+  4  c number;
+  5  begin
+  6  c:=a+b;
+  7  dbms_output.put_line('the sum of a and b:'||c);
+  8* end;
+SQL> /
+Enter value for a: 34
+old   2: a number:=&a;
+new   2: a number:=34;
+Enter value for b: 56
+old   3: b number:=&b;
+new   3: b number:=56;
+the sum of a and b:90                                                           
+
+PL/SQL procedure successfully completed.
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  declare
+  2  a number:=&a;
+  3  b number:=&b;
+  4  begin
+  5  if (a<b)
+  6  dbms_output.put_line('b is greater'||b);
+  7  else
+  8  dbms_output.put_line('a is greater'||a);
+  9* end;
+ 10  /
+Enter value for a: 12
+old   2: a number:=&a;
+new   2: a number:=12;
+Enter value for b: 34
+old   3: b number:=&b;
+new   3: b number:=34;
+dbms_output.put_line('b is greater'||b);
+*
+ERROR at line 6:
+ORA-06550: line 6, column 1: 
+PLS-00103: Encountered the symbol "DBMS_OUTPUT" when expecting one of the 
+following: 
+* & = - + < / > at in is mod remainder not rem then 
+<an exponent (**)> <> or != or ~= >= <= <> and or like like2 
+like4 likec between overlaps || multiset year day member 
+submultiset 
+The symbol "*" was substituted for "DBMS_OUTPUT" to continue. 
+ORA-06550: line 6, column 40: 
+PLS-00103: Encountered the symbol ";" when expecting one of the following: 
+. ( * % & = - + < / > at in is mod remainder not rem then 
+<an exponent (**)> <> or != or ~= >= <= <> and or like like2 
+like4 likec between || member subm 
+
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  declare
+  2  a number:=&a;
+  3  b number:=&b;
+  4  begin
+  5  if a<b then
+  6  dbms_output.put_line('b is greater'||b);
+  7  else
+  8  dbms_output.put_line('a is greater'||a);
+  9* end;
+SQL> /
+Enter value for a: 12
+old   2: a number:=&a;
+new   2: a number:=12;
+Enter value for b: 16
+old   3: b number:=&b;
+new   3: b number:=16;
+end;
+   *
+ERROR at line 9:
+ORA-06550: line 9, column 4: 
+PLS-00103: Encountered the symbol ";" when expecting one of the following: 
+if 
+
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  declare
+  2  a number:=&a;
+  3  b number:=&b;
+  4  begin
+  5  if a<b then
+  6  dbms_output.put_line('b is greater'||b);
+  7  else
+  8  dbms_output.put_line('a is greater'||a);
+  9* end if;
+SQL> /
+Enter value for a: 12
+old   2: a number:=&a;
+new   2: a number:=12;
+Enter value for b: 14
+old   3: b number:=&b;
+new   3: b number:=14;
+end if;
+      *
+ERROR at line 9:
+ORA-06550: line 9, column 7: 
+PLS-00103: Encountered the symbol "end-of-file" when expecting one of the 
+following: 
+( begin case declare end exception exit for goto if loop mod 
+null pragma raise return select update while with 
+<an identifier> <a double-quoted delimited-identifier> 
+<a bind variable> << continue close current delete fetch lock 
+insert open rollback savepoint set sql execute commit forall 
+merge pipe purge 
+
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  declare
+  2  a number:=&a;
+  3  b number:=&b;
+  4  begin
+  5  if a<b then
+  6  dbms_output.put_line('b is greater'||b);
+  7  else
+  8  dbms_output.put_line('a is greater'||a);
+  9  end if;
+ 10* end;
+SQL> /
+Enter value for a: 12
+old   2: a number:=&a;
+new   2: a number:=12;
+Enter value for b: 13
+old   3: b number:=&b;
+new   3: b number:=13;
+b is greater13                                                                  
+
+PL/SQL procedure successfully completed.
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  declare
+  2  a number:=&a;
+  3  begin
+  4  if a mod2=0 then
+  5  dbms_output.put_line('a is even'||a);
+  6  else
+  7  dbms_output.put_line('a is odd'||a);
+  8  end if;
+  9* end;
+SQL> /
+Enter value for a: 12
+old   2: a number:=&a;
+new   2: a number:=12;
+if a mod2=0 then
+     *
+ERROR at line 4:
+ORA-06550: line 4, column 6: 
+PLS-00103: Encountered the symbol "MOD2" when expecting one of the following: 
+. ( * @ % & = - + < / > at in is mod remainder not rem then 
+<an exponent (**)> <> or != or ~= >= <= <> and or like like2 
+like4 likec between || multiset member submultiset 
+The symbol "." was substituted for "MOD2" to continue. 
+
+
+SQL> ed
+Wrote file afiedt.buf
+
+  1  declare
+  2  a number:=&a;
+  3  begin
+  4  if a mod 2=0 then
+  5  dbms_output.put_line('a is even'||a);
+  6  else
+  7  dbms_output.put_line('a is odd'||a);
+  8  end if;
+  9* end;
+SQL> /
+Enter value for a: 12
+old   2: a number:=&a;
+new   2: a number:=12;
+a is even12                                                                     
+
+PL/SQL procedure successfully completed.
+
+SQL> commit;
+
+Commit complete.
+
+SQL> spool off;

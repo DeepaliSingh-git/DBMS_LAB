@@ -1,0 +1,5 @@
+SQL> show user;
+USER is "DEEPALI587"
+SQL> c:\DBMS_LAB\lab10\file1.txt;
+SP2-0024: Nothing to change.
+SQL> spool c:\DBMS_LAB\lab10\file1.txt;

@@ -1,0 +1,17 @@
+SQL> show user;
+USER is "DEEPALI587"
+SQL> create table EMP
+  2  (emp_id number(10),
+  3  dept varchar(30)
+  4  emp_name varchar(15)
+  5  salary number(10),
+  6  designation varchar(15),
+  7  joining_date date,
+  8  DOB date;
+emp_name varchar(15)
+*
+ERROR at line 4:
+ORA-00907: missing right parenthesis 
+
+
+SQL> spool c:\DBMS_LAB\lab10\test3.txt;

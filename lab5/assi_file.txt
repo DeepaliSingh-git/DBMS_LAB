@@ -1,0 +1,9 @@
+SQL> drop table Challan_Details;
+
+Table dropped.
+
+SQL> drop table "Challan Header";
+
+Table dropped.
+
+SQL> spool c:\DBMS_LAB\lab5\assi04_file.txt;

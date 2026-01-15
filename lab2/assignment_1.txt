@@ -1,0 +1,297 @@
+SQL> show user;
+USER is "DEEPALI587"
+SQL> SELECT CURRENT_TIMESTAMP FROM DUAL;
+
+CURRENT_TIMESTAMP                                                               
+---------------------------------------------------------------------------     
+07-JAN-25 03.31.54.899000 PM +05:30                                             
+
+SQL> CREATE TABLE CLIENT
+  2  (CLIENTNO NUMBER(4),
+  3  NAME VARCHAR(20),
+  4  CITY VARCHAR(20),
+  5  PINCODE NUMBER(6),
+  6  STATE VARCHAR(20),
+  7  BAL_DUE(5));
+BAL_DUE(5))
+       *
+ERROR at line 7:
+ORA-00902: invalid datatype 
+
+
+SQL> CREATE TABLE CLIENT
+  2  NAME VARCHAR(20),
+  3  CITY VARCHAR(20),
+  4  PINCODE NUMBER(6),
+  5  STATE VARCHAR(20),
+  6  BAL_DUE NUMBER(5));
+NAME VARCHAR(20),
+*
+ERROR at line 2:
+ORA-00922: missing or invalid option 
+
+
+SQL> CREATE TABLE CLIENT
+  2  (CLIENTNO NUMBER(4),
+  3  NAME VARCHAR(20),
+  4  CITY VARCHAR(20),
+  5  PINCODE NUMBER(6),
+  6  STATE VARCHAR(20),
+  7  BAL_DUE NUMBER(5));
+
+Table created.
+
+SQL> DESC CLIENT
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ CLIENTNO                                           NUMBER(4)
+ NAME                                               VARCHAR2(20)
+ CITY                                               VARCHAR2(20)
+ PINCODE                                            NUMBER(6)
+ STATE                                              VARCHAR2(20)
+ BAL_DUE                                            NUMBER(5)
+
+SQL> INSERT INTO CLIENTS
+  2  VALUES
+  3  (&CLIENTNO, '&NAME', '&CITY', &PINCODE, '&STATE', &BAL_DUE);
+Enter value for clientno: 0001
+Enter value for name: IVAN
+Enter value for city: BOMBAY
+Enter value for pincode: 400054
+Enter value for state: MANARASHTRA
+Enter value for bal_due: 15000
+old   3: (&CLIENTNO, '&NAME', '&CITY', &PINCODE, '&STATE', &BAL_DUE)
+new   3: (0001, 'IVAN', 'BOMBAY', 400054, 'MANARASHTRA', 15000)
+INSERT INTO CLIENTS
+            *
+ERROR at line 1:
+ORA-00942: table or view does not exist 
+
+
+SQL> INSERT INTO CLIENT
+  2  VALUES
+  3  (&CLIENTNO, '&NAME', '&CITY', &PINCODE, '&STATE', &BAL_DUE);
+Enter value for clientno: 0001
+Enter value for name: IVAN
+Enter value for city: BOMBAY
+Enter value for pincode: 400054
+Enter value for state: MAHARASHTRA
+Enter value for bal_due: 15000
+old   3: (&CLIENTNO, '&NAME', '&CITY', &PINCODE, '&STATE', &BAL_DUE)
+new   3: (0001, 'IVAN', 'BOMBAY', 400054, 'MAHARASHTRA', 15000)
+
+1 row created.
+
+SQL> /
+Enter value for clientno: 0002
+Enter value for name: VANDANA
+Enter value for city: MADRAS
+Enter value for pincode: 780001
+Enter value for state: TAMILNADU
+Enter value for bal_due: 0
+old   3: (&CLIENTNO, '&NAME', '&CITY', &PINCODE, '&STATE', &BAL_DUE)
+new   3: (0002, 'VANDANA', 'MADRAS', 780001, 'TAMILNADU', 0)
+
+1 row created.
+
+SQL> /
+Enter value for clientno: PRAMADA
+Enter value for name: BOMBAY
+Enter value for city: ;
+Enter value for pincode: ;
+Enter value for state: ;
+Enter value for bal_due: ;
+old   3: (&CLIENTNO, '&NAME', '&CITY', &PINCODE, '&STATE', &BAL_DUE)
+new   3: (PRAMADA, 'BOMBAY', ';', ;, ';', ;)
+(PRAMADA, 'BOMBAY', ';', ;, ';', ;)
+                         *
+ERROR at line 3:
+ORA-00911: invalid character 
+
+
+SQL> /
+Enter value for clientno: 0003
+Enter value for name: PRAMADA
+Enter value for city: BOMBAY
+Enter value for pincode: 400057
+Enter value for state: MAHARASHTRA
+Enter value for bal_due: 5000
+old   3: (&CLIENTNO, '&NAME', '&CITY', &PINCODE, '&STATE', &BAL_DUE)
+new   3: (0003, 'PRAMADA', 'BOMBAY', 400057, 'MAHARASHTRA', 5000)
+
+1 row created.
+
+SQL> /
+Enter value for clientno: 0004
+Enter value for name: BASU
+Enter value for city: BOMBAY
+Enter value for pincode: 400056
+Enter value for state: MAHARASHTRA
+Enter value for bal_due: 0
+old   3: (&CLIENTNO, '&NAME', '&CITY', &PINCODE, '&STATE', &BAL_DUE)
+new   3: (0004, 'BASU', 'BOMBAY', 400056, 'MAHARASHTRA', 0)
+
+1 row created.
+
+SQL> /
+Enter value for clientno: 0005
+Enter value for name: RAVI
+Enter value for city: DELHI
+Enter value for pincode: 100001
+Enter value for state: NULL
+Enter value for bal_due: 2000
+old   3: (&CLIENTNO, '&NAME', '&CITY', &PINCODE, '&STATE', &BAL_DUE)
+new   3: (0005, 'RAVI', 'DELHI', 100001, 'NULL', 2000)
+
+1 row created.
+
+SQL> /
+Enter value for clientno: 0006
+Enter value for name: RUKMINI
+Enter value for city: BOMBAY
+Enter value for pincode: 400050
+Enter value for state: MAHARASHTRA
+Enter value for bal_due: 0
+old   3: (&CLIENTNO, '&NAME', '&CITY', &PINCODE, '&STATE', &BAL_DUE)
+new   3: (0006, 'RUKMINI', 'BOMBAY', 400050, 'MAHARASHTRA', 0)
+
+1 row created.
+
+SQL> SELECT * FROM CLIENT;
+
+  CLIENTNO NAME                 CITY                    PINCODE                 
+---------- -------------------- -------------------- ----------                 
+STATE                   BAL_DUE                                                 
+-------------------- ----------                                                 
+         1 IVAN                 BOMBAY                   400054                 
+MAHARASHTRA               15000                                                 
+                                                                                
+         2 VANDANA              MADRAS                   780001                 
+TAMILNADU                     0                                                 
+                                                                                
+         3 PRAMADA              BOMBAY                   400057                 
+MAHARASHTRA                5000                                                 
+                                                                                
+
+  CLIENTNO NAME                 CITY                    PINCODE                 
+---------- -------------------- -------------------- ----------                 
+STATE                   BAL_DUE                                                 
+-------------------- ----------                                                 
+         4 BASU                 BOMBAY                   400056                 
+MAHARASHTRA                   0                                                 
+                                                                                
+         5 RAVI                 DELHI                    100001                 
+NULL                       2000                                                 
+                                                                                
+         6 RUKMINI              BOMBAY                   400050                 
+MAHARASHTRA                   0                                                 
+                                                                                
+
+6 rows selected.
+
+SQL> SET LINESIZE 100;
+SQL> SELECT * FROM CLIENT;
+
+  CLIENTNO NAME                 CITY                    PINCODE STATE                   BAL_DUE     
+---------- -------------------- -------------------- ---------- -------------------- ----------     
+         1 IVAN                 BOMBAY                   400054 MAHARASHTRA               15000     
+         2 VANDANA              MADRAS                   780001 TAMILNADU                     0     
+         3 PRAMADA              BOMBAY                   400057 MAHARASHTRA                5000     
+         4 BASU                 BOMBAY                   400056 MAHARASHTRA                   0     
+         5 RAVI                 DELHI                    100001 NULL                       2000     
+         6 RUKMINI              BOMBAY                   400050 MAHARASHTRA                   0     
+
+6 rows selected.
+
+SQL> --QUE1
+SQL> SELECT NAME FROM CLIENT;
+
+NAME                                                                                                
+--------------------                                                                                
+IVAN                                                                                                
+VANDANA                                                                                             
+PRAMADA                                                                                             
+BASU                                                                                                
+RAVI                                                                                                
+RUKMINI                                                                                             
+
+6 rows selected.
+
+SQL> --QUE2
+SQL> SELECT NAME,CITY FROM CLIENT;
+
+NAME                 CITY                                                                           
+-------------------- --------------------                                                           
+IVAN                 BOMBAY                                                                         
+VANDANA              MADRAS                                                                         
+PRAMADA              BOMBAY                                                                         
+BASU                 BOMBAY                                                                         
+RAVI                 DELHI                                                                          
+RUKMINI              BOMBAY                                                                         
+
+6 rows selected.
+
+SQL> --QUE4
+SQL> SELECT * FROM CLIENT
+  2  WHERE CITY ='BOMBEY';
+
+no rows selected
+
+SQL> SELECT * FROM CLIENT
+  2  WHERE CITY ='BOMBAY';
+
+  CLIENTNO NAME                 CITY                    PINCODE STATE                   BAL_DUE     
+---------- -------------------- -------------------- ---------- -------------------- ----------     
+         1 IVAN                 BOMBAY                   400054 MAHARASHTRA               15000     
+         3 PRAMADA              BOMBAY                   400057 MAHARASHTRA                5000     
+         4 BASU                 BOMBAY                   400056 MAHARASHTRA                   0     
+         6 RUKMINI              BOMBAY                   400050 MAHARASHTRA                   0     
+
+SQL> --QUE5
+SQL> SELECT * FROM CLIENT
+  2  WHERE CLIENTNO=0001 OR CLIENTNO=0002;
+
+  CLIENTNO NAME                 CITY                    PINCODE STATE                   BAL_DUE     
+---------- -------------------- -------------------- ---------- -------------------- ----------     
+         1 IVAN                 BOMBAY                   400054 MAHARASHTRA               15000     
+         2 VANDANA              MADRAS                   780001 TAMILNADU                     0     
+
+SQL> --QUE8
+SQL> SELECT * FROM CLIENT
+  2  WHERE CITY ='BOMBAY' OR CITY ='DELHI' OR CITY='MADRAS';
+
+  CLIENTNO NAME                 CITY                    PINCODE STATE                   BAL_DUE     
+---------- -------------------- -------------------- ---------- -------------------- ----------     
+         1 IVAN                 BOMBAY                   400054 MAHARASHTRA               15000     
+         2 VANDANA              MADRAS                   780001 TAMILNADU                     0     
+         3 PRAMADA              BOMBAY                   400057 MAHARASHTRA                5000     
+         4 BASU                 BOMBAY                   400056 MAHARASHTRA                   0     
+         5 RAVI                 DELHI                    100001 NULL                       2000     
+         6 RUKMINI              BOMBAY                   400050 MAHARASHTRA                   0     
+
+6 rows selected.
+
+SQL> QUE10
+SP2-0042: unknown command "QUE10" - rest of line ignored.
+SQL> --QUE10
+SQL> SELECT NAME, CITY, STATE FROM CLIENT
+  2  WHERE NOT(STATE='MAHARASHTRA');
+
+NAME                 CITY                 STATE                                                     
+-------------------- -------------------- --------------------                                      
+VANDANA              MADRAS               TAMILNADU                                                 
+RAVI                 DELHI                NULL                                                      
+
+SQL> commit;
+
+Commit complete.
+
+SQL> SELECT CURRENT_TIMESTAMP FROM DUAL;
+
+CURRENT_TIMESTAMP                                                                                   
+---------------------------------------------------------------------------                         
+07-JAN-25 03.50.39.027000 PM +05:30                                                                 
+
+SQL> show user;
+USER is "DEEPALI587"
+SQL> spool off;

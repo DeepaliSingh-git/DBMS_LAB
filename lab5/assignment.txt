@@ -1,0 +1,162 @@
+SQL> show user;
+USER is "DEEPALI587"
+SQL> CREATE TABLE "Challan Header"
+  2  (Challan_no varchar2(6) PRIMARY KEY,
+  3  s_order_no varchar2(6) ,
+  4  challan_date date NOT NULL,
+  5  billed_yn char(1) default 'N' CHECK(billed_yn in ('y', 'n')));
+
+Table created.
+
+SQL> CREATE TABLE Challan_Details
+  2  (Challan_no varchar2(6) REFERENCES "Challan Header"(Challan_no),
+  3  Qty_disp number(4,2) NOT NULL,
+  4  Qty_disp number(4,2) NOT NULL,
+
+Table created.
+
+SQL> --question 1
+SQL> DESC "Challan Header";
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ CHALLAN_NO                                NOT NULL VARCHAR2(6)
+ S_ORDER_NO                                         VARCHAR2(6)
+ CHALLAN_DATE                              NOT NULL DATE
+ BILLED_YN                                          CHAR(1)
+
+SQL> DESC Challan_Details;
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ CHALLAN_NO                                         VARCHAR2(6)
+ QTY_DISP                                  NOT NULL NUMBER(4,2)
+ PRODUCT_NO                                         VARCHAR2(10)
+
+SQL> --question 2
+SQL> INSERT INTO "Challan Header"
+  2  Values
+  3  ('CH8656, 046865, '12-NOV-95', 'Y');
+ERROR:
+ORA-01756: quoted string not properly terminated 
+
+
+SQL> INSERT INTO "Challan Header"
+  2  Values
+  3  ('CH8656', 046865, '12-NOV-95', 'Y');
+INSERT INTO "Challan Header"
+*
+ERROR at line 1:
+ORA-02290: check constraint (DEEPALI587.SYS_C007554) violated 
+
+
+SQL> Insert into "Challan Header"
+  2  Values
+  3  ('CH8656', 046865, '12-NOV-95', 'Y');
+Insert into "Challan Header"
+*
+ERROR at line 1:
+ORA-02290: check constraint (DEEPALI587.SYS_C007554) violated 
+
+
+SQL> Insert into "Challan Header"
+  2  Values
+  3  ('CH8656', 046865, '12-NOV-95', 'y');
+
+1 row created.
+
+SQL> Insert into "Challan Header"
+  2  Values
+  3  ('CH9001', 019001, '12-DEC-95', 'y');
+
+1 row created.
+
+SQL> Insert into "Challan Header"
+  2  Values
+  3  ('CH3965', 010008, '12-OCT-95', 'y');
+
+1 row created.
+
+SQL> DESC "Challan Header";
+ Name                                      Null?    Type
+ ----------------------------------------- -------- ----------------------------
+ CHALLAN_NO                                NOT NULL VARCHAR2(6)
+ S_ORDER_NO                                         VARCHAR2(6)
+ CHALLAN_DATE                              NOT NULL DATE
+ BILLED_YN                                          CHAR(1)
+
+SQL> select * from "Challan Header";
+
+CHALLA S_ORDE CHALLAN_D B                                                       
+------ ------ --------- -                                                       
+CH8656 46865  12-NOV-95 y                                                       
+CH9001 19001  12-DEC-95 y                                                       
+CH3965 10008  12-OCT-95 y                                                       
+
+SQL> --inserting data inti Challan_Details
+SQL> Insert into Challan Deatails
+  2  Values
+  3  ('CH9001', 'P00001',4 );
+Insert into Challan Deatails
+            *
+ERROR at line 1:
+ORA-00942: table or view does not exist 
+
+
+SQL> Insert into Challan Details
+  2  Values
+  3  ('CH9001', 'P00001',4 );
+Insert into Challan Details
+            *
+ERROR at line 1:
+ORA-00942: table or view does not exist 
+
+
+SQL> Insert into Challan_Details
+  2  Values
+  3  ('CH9001', 'P00001',4 );
+('CH9001', 'P00001',4 )
+           *
+ERROR at line 3:
+ORA-01722: invalid number 
+
+
+SQL> Insert into Challan_Details
+  2  Values
+  3  ('CH9001', 4,'P00001' );
+
+1 row created.
+
+SQL> Insert into Challan_Details
+  2  Values
+  3  ('CH9001', 'P00001',4 );
+('CH9001', 'P00001',4 )
+           *
+ERROR at line 3:
+ORA-01722: invalid number 
+
+
+SQL> Insert into Challan_Details
+  2  Values
+  3  ('CH9001', 4,'P07965' );
+
+1 row created.
+
+SQL> Insert into Challan_Details
+  2  Values
+  3  ('CH9001', 4,'P07965' );
+
+1 row created.
+
+SQL> ALTER TABLE Challan_Details
+  2  DROP column QTY_DISP;
+
+Table altered.
+
+SQL> ALTER TABLE Challan_Details
+  2  ADD QTY_DISP NUMBER(4,2) NOT NULL;
+ALTER TABLE Challan_Details
+            *
+ERROR at line 1:
+ORA-01758: table must be empty to add mandatory (NOT NULL) column 
+
+
+SQL> spool off;
